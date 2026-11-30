@@ -131,3 +131,17 @@ always-valid-inference, bayesian, long-term-effects, metric-design, organization
 **Ibotta relevance:** Ibotta's experimentation platform evaluation should include Confidence as a serious option alongside Amplitude+Statsig. Confidence's core differentiator — the "learning framework" that treats null results as valuable outputs, not failures — is culturally useful for a DS team trying to grow experiment volume without overpromising to stakeholders. The "Spotify Technology" branding signals a stable commercial entity, not a tool that might be wound down. Worth requesting a current pricing/feature brief from the Confidence team.
 
 **Tags added:** platform-update, warehouse-native, platform-evaluation, organizational-maturity
+
+---
+
+## Recent: 2026-11-30 — When Can You Ship on Offline Evals Alone?
+
+**Source:** Spotify Engineering Blog, November 2026 · https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone
+
+**What they argue:** Shipping on offline eval scores alone — without an A/B test — is statistically valid only under conditions that must be verified, not assumed. The post builds a formal decision framework with three outcomes: **ship** (offline evidence is strong enough), **kill** (the signal is clearly negative), or **run an A/B test** (uncertainty is too high to decide from offline data alone). The key inputs are (1) the offline-online correlation for the metric-eval pair in question, and (2) measurement noise in both the offline score and the online metric. Crucially: a naive estimate of offline-online correlation of 24% can in fact reflect a true correlation of 60% once measurement error is properly accounted for — teams that compute correlation from noisy historical data and conclude "offline evals don't predict online impact" may be throwing away valid signal.
+
+**Why it's notable:** This is the most rigorous treatment of the eval-to-experiment handoff question since the Spotify surrogacy paper (arXiv:2606.17165). It gives DS teams a concrete workflow rather than a philosophical argument. Two pitfalls the authors flag explicitly: (1) mixing different experiment *types* (e.g., pooling copy quality evals with ranking experiments) produces a misleading pooled correlation estimate that underweights the true signal in each category; (2) LLM-as-judge scores that exhibit arm-specific bias corrupt both the measured offline effect and the estimated offline-online relationship. Related: Spotify's May 2026 funnel post showed offline evals alone missed several regression types — this November post provides the formal framework for knowing *when* they're sufficient.
+
+**Ibotta relevance:** Ibotta is likely testing AI-generated offer headlines, personalized push copy, and ML-based offer ranking simultaneously. For each AI feature type, this framework asks: do you have enough historical paired data (offline score + online outcome from past experiments) to estimate the offline-online correlation? If yes, use this framework to set a threshold that determines when offline evidence alone is sufficient to ship a change. If no, every AI feature still needs a live A/B test before launch. Building that paired historical dataset — logging both eval scores and online outcomes for every AI experiment that runs — is the prerequisite work, and it needs to start before Ibotta has enough agentic features to validate the framework.
+
+**Tags added:** llm-evals, surrogate-metrics, offline-evaluation, agentic-experimentation, experiment-quality
