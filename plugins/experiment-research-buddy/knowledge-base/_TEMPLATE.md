@@ -24,7 +24,7 @@ added: YYYY-MM-DD
 [Bullet list of specific methodologies, papers, tools, or ideas they're known for]
 
 ## Takeaways for Practice
-[3-5 concrete things a Decision Scientist should actually do differently based on this source]
+[3-5 actions for a typical product analytics experimenter: runs A/B tests regularly, knows power analysis, guardrails, SRM, maybe CUPED; no dedicated platform team. Start each with a verb. Mark anything that needs new infrastructure as (Requires platform investment). Name the business model if a takeaway only applies to one. No employer, internal tool, or colleague names.]
 
 ## Action Items / Things to Read
 [Specific links, papers, books, blog posts worth reading]

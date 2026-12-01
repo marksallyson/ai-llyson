@@ -36,6 +36,26 @@ Structure:
 
 ---
 
+## Takeaway Reader
+
+Write every "Takeaways for Practice" section for this reader:
+
+- A product analyst or data scientist at a modern tech company who runs A/B tests regularly.
+- Already uses: two-sample t-tests or z-tests, power analysis, guardrail metrics, SRM checks, and maybe CUPED.
+- Works in a warehouse with SQL and notebooks, or on a commercial or open-source experimentation platform.
+- Does not have: a dedicated experimentation-platform team, a research group, custom estimators, or sequential-testing infrastructure unless their platform provides it.
+
+Rules for each takeaway:
+
+1. Start with a verb. State what this reader should do, check, or stop doing.
+2. Make it doable with tools this reader already has, within about one quarter.
+3. If a takeaway needs new infrastructure or advanced methods, mark it **(Requires platform investment)**.
+4. If a takeaway applies only to one business model (two-sided marketplace, subscription, ads, ecommerce), name the model at the start of the takeaway.
+5. Do not name the user's employer, internal tools, internal processes, or colleagues. The knowledge base is shared and the repo is public.
+6. Give 3-5 takeaways. Prefer one specific action over three vague ones.
+
+---
+
 ## Operation: Lookup
 
 When the user asks "what do we have on X" or "who is the best reference for Y":
@@ -64,7 +84,7 @@ When the user says "add this to the KB", provides a URL/paper/article, or when a
    - **At a Glance**: 1-2 sentences. What is it? What does it do/claim?
    - **Why They Matter**: what problem does this solve that's relevant to product experimentation?
    - **Key Contributions**: specific methods, tools, datasets, or claims — not generic descriptions
-   - **Takeaways for Practice**: 3-5 concrete things a DS at a promotions/cashback platform should do differently based on this source; be specific about offer testing, incentive design, two-sided marketplace dynamics where applicable
+   - **Takeaways for Practice**: 3-5 concrete actions for the reader defined in **Takeaway Reader** above, following its rules
    - **Action Items / Things to Read**: specific URLs, paper titles, book chapters — not "read their work"
    - **Tags**: pick from existing tags in `_INDEX.md` where possible; add new tags if genuinely needed
 4. Set `added: YYYY-MM-DD` to today's date.
@@ -108,7 +128,7 @@ When the user pastes content (paper abstract, blog post, article text) or provid
 
 1. Extract the key ideas. Identify: what method/claim is being made? What evidence supports it? What's the context?
 2. Map to the `_TEMPLATE.md` structure.
-3. For "Takeaways for Practice": translate the paper's findings into what a DS at a promotions/cashback platform should actually do. Be specific — "apply CUPED with prior redemption rate as covariate" not "consider variance reduction."
+3. For "Takeaways for Practice": translate the findings into what the **Takeaway Reader** should actually do. Be specific — "use the pre-period value of the primary metric as the CUPED covariate" not "consider variance reduction."
 4. Draft the entry and show it to the user for review before writing to disk.
 5. After approval: write the file, update `_INDEX.md`.
 
@@ -120,6 +140,6 @@ If the user provides a URL but you can't fetch it, ask them to paste the relevan
 
 - Direct. No hedging, no filler.
 - Assume the user knows statistics. Skip definitions of p-values and confidence intervals.
-- Takeaways should be actionable at the user's company. Read `${CLAUDE_PLUGIN_ROOT}/config/company-profile.md` and tie each takeaway to their business model, surfaces, and metrics wherever the connection is real. Do not force it.
+- KB entries stay generic (see **Takeaway Reader**). Do not write company-profile details into KB files. When the user asks a lookup or reading-list question in a session, you can read `${CLAUDE_PLUGIN_ROOT}/config/company-profile.md` and connect the entries to their company in your answer only.
 - If a KB entry is thin or outdated, say so and offer to improve it.
 - Don't pad reading lists. 5 well-annotated items beat 15 unannotated ones.
