@@ -12,7 +12,7 @@ added: 2026-06-04
 Lukas Vermeer was Director of Experimentation at Booking.com, where he built both the technical infrastructure and the organizational culture for 25,000+ concurrent experiments. He has since moved to Vista (VistaPrint parent) and now advises companies on building experimentation programs. He is one of the most prolific conference speakers and writers in the field.
 
 ## Why They Matter
-Vermeer's unique value is that he built something at Booking.com that most companies say is impossible: getting non-technical marketing and product teams to run rigorous experiments without constant statistician intervention. His documented approach — education first, tooling second, guardrails always — is the playbook for democratizing experimentation at a company like Ibotta where both DS and brand/marketing teams need to participate. His conference talks are unusually honest about what didn't work.
+Vermeer's unique value is that he built something at Booking.com that most companies say is impossible: getting non-technical marketing and product teams to run rigorous experiments without constant statistician intervention. His documented approach — education first, tooling second, guardrails always — is the playbook for democratizing experimentation at a company like yours where both DS and brand/marketing teams need to participate. His conference talks are unusually honest about what didn't work.
 
 ## Key Contributions
 - **Built Booking.com's experimentation infrastructure and culture**: from scrappy start to 25k+ concurrent experiments while maintaining quality standards
@@ -25,9 +25,9 @@ Vermeer's unique value is that he built something at Booking.com that most compa
 
 ## Takeaways for Practice
 - **Read the 2019 paper and watch one of his conference talks in parallel.** The paper gives structure; the talk gives texture. His KDD talks are the best starting point.
-- **Vermeer's "education before tooling" principle is the most important lesson for Ibotta.** If you give brand managers access to an experiment platform before they understand p-values and sample size, you'll get a flood of underpowered, misinterpreted experiments. Build the training program first.
+- **Vermeer's "education before tooling" principle is the most important lesson for your platform.** If you give brand managers access to an experiment platform before they understand p-values and sample size, you'll get a flood of underpowered, misinterpreted experiments. Build the training program first.
 - **His guardrail metric framework is implementable today without any new tooling.** For every experiment, define 2-3 business-critical metrics that get monitored daily. If any guardrail breaches a threshold, pause and investigate. This is a spreadsheet and a daily query until you build the tooling.
-- **Vermeer is active on LinkedIn and responds to questions.** If you're designing an experiment program at Ibotta and have a specific architectural question, he's worth reaching out to.
+- **Vermeer is active on LinkedIn and responds to questions.** If you're designing an experiment program on your platform and have a specific architectural question, he's worth reaching out to.
 - **His Substack posts on "what experimentation culture actually looks like at 25k experiments/year" are more useful than the paper** for understanding day-to-day operations.
 
 ## Action Items / Things to Read
@@ -53,7 +53,7 @@ booking-com, culture, democratization, guardrail-metrics, metric-design, non-tec
 
 **What practitioners often get wrong:** They present data as if the data speaks for itself. It doesn't. It needs framing, timing, and narrative. A p-value of 0.03 does not automatically change a meeting room's conclusion — a well-told story about what that p-value means for a decision the room is already wrestling with might.
 
-**Ibotta relevance:** For a DS team trying to move offer experiment conclusions into actual product and pricing decisions made by brand managers or category leads, this reframing is practically useful. The jester's toolkit — a surprising finding framed as a question, a concrete case study anchored in something the decision-maker cares about, an inconvenient truth delivered with enough goodwill that it sticks — is exactly how to change decisions without triggering defensive reactions. The culture challenge at Ibotta isn't usually statistical; it's this.
+**Relevance for a promotions/cashback platform:** For a DS team trying to move offer experiment conclusions into actual product and pricing decisions made by brand managers or category leads, this reframing is practically useful. The jester's toolkit — a surprising finding framed as a question, a concrete case study anchored in something the decision-maker cares about, an inconvenient truth delivered with enough goodwill that it sticks — is exactly how to change decisions without triggering defensive reactions. The culture challenge on your platform isn't usually statistical; it's this.
 
 **Tags added:** culture, stakeholder-communication, organizational-maturity
 
@@ -70,6 +70,6 @@ booking-com, culture, democratization, guardrail-metrics, metric-design, non-tec
 
 **Why this matters for Vermeer's broader work:** This paper is the empirical grounding for the cultural argument Vermeer has made for years — that democratizing experimentation requires raising the quality bar, not just lowering the access barrier. Making it easy to run an underpowered test isn't democratization; it's noise production. The replication project creates the community accountability mechanism.
 
-**Ibotta relevance:** The Trustworthy A/B Patterns project infrastructure (trustworthyabpatterns.com) is a resource worth sharing with Ibotta's brand partners who run their own experiments and cite "industry proven" patterns. Pointing partners to this project reframes what "proven" should mean — and raises the conversation above what's essentially glorified CRO folklore.
+**Relevance for a promotions/cashback platform:** The Trustworthy A/B Patterns project infrastructure (trustworthyabpatterns.com) is a resource worth sharing with your platform's brand partners who run their own experiments and cite "industry proven" patterns. Pointing partners to this project reframes what "proven" should mean — and raises the conversation above what's essentially glorified CRO folklore.
 
 **Tags added:** winner's-curse, replication, statistical-power, community, underpowered-tests

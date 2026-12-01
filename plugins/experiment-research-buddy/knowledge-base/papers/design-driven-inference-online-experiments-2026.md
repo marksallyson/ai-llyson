@@ -38,7 +38,7 @@ The multifactor result is the most practically significant: if you're running a 
 
 ## Takeaways for Practice
 1. **Design and analysis method should be chosen together** — before the experiment runs. If you plan to use CUPED variance reduction, your pre-experiment sample size calculation should account for the variance reduction expected from CUPED; standard calculators (which ignore covariates) will overstate the required sample.
-2. **For multifactor (factorial) experiments at Ibotta** — e.g., testing offer discount level AND notification timing simultaneously — use orthogonal or block-orthogonal treatment allocation. This makes each factor's effect estimable independently, reducing confounding and cleaning up standard errors.
+2. **For multifactor (factorial) experiments** — e.g., testing offer discount level AND notification timing simultaneously — use orthogonal or block-orthogonal treatment allocation. This makes each factor's effect estimable independently, reducing confounding and cleaning up standard errors.
 3. **The jointly optimal evidence rule is effectively a likelihood ratio test** — which is already standard in many sequential testing frameworks (mSPRT, GAVI). This paper provides the theoretical justification for why those frameworks pair well with specific allocation designs.
 4. **If your team is building a sample size calculator**, incorporate the intended analysis method (CUPED with a specific covariate? A ratio metric? Winsorization?) into the calculator's power assumptions. A calculator that ignores analysis choices systematically misestimates power.
 

@@ -26,7 +26,7 @@ ML model comparison experiments are a distinct sub-problem in the A/B testing un
 2. **Use arm-specific covariates, not shared ones.** Adjusting model A's results using model A's own training log statistics, and model B's results using model B's own logs, keeps the estimator valid. Cross-arm covariate use would introduce bias.
 3. **Don't search for the best covariate post-hoc.** Pick one or two training statistics you know are correlated with final performance *before* looking at results. Fishing through the log pool after you see the outcome inflates Type I error and eliminates variance reduction benefits.
 4. **This is most valuable when comparing models with high training variance** — e.g., large models on small datasets, or models where architecture choices significantly affect convergence paths. If training variance is already low, the variance reduction will be modest.
-5. **For offline evaluation of recommendation algorithms at Ibotta**: when comparing two targeting or ranking models in a live experiment, capture early training loss as a standard artifact. The uplift analysis can then use these as covariates to reduce the traffic or time required for a statistically valid comparison.
+5. **For offline evaluation of recommendation algorithms on your platform**: when comparing two targeting or ranking models in a live experiment, capture early training loss as a standard artifact. The uplift analysis can then use these as covariates to reduce the traffic or time required for a statistically valid comparison.
 
 ## Action Items / Things to Read
 - arXiv:2608.02705 — "Can Training Logs Make Model Comparisons More Precise?" by Wei-Jung Huang

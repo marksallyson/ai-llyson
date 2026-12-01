@@ -14,7 +14,7 @@ A 2024 Google Research paper that solves a practical problem in media mix modeli
 ## Why It Matters
 MMMs are the primary measurement tool when you can't run a controlled experiment — common in brand-level and CPG advertising. The standard critique of MMMs is that they're observational and produce biased ROAS estimates without external calibration. This paper provides a principled, reproducible way to use your A/B experiment results to calibrate the model — bridging the gap between controlled experimentation and observational marketing measurement.
 
-For Ibotta specifically: CPG client tests are frequently underpowered for frequentist significance (as noted in the experimentation audit). MMMs calibrated with incrementality priors are a legitimate alternative for brand-level measurement when experiment-based ROAS is unreliable.
+For a promotions/cashback platform specifically: CPG client tests are frequently underpowered for frequentist significance. MMMs calibrated with incrementality priors are a legitimate alternative for brand-level measurement when experiment-based ROAS is unreliable.
 
 ## Key Methodology
 
@@ -38,19 +38,18 @@ Yingxiang Zhang, Mike Wurm, Eddie Li, Alexander Wakim, Joseph Kelly, Brenda Pric
 
 2. **The incrementality experiment and the MMM are complementary, not competing.** The experiment gives you a local, short-run ROAS estimate; the MMM gives you a portfolio-level, long-run view. Calibrating the MMM with the experiment combines both.
 
-3. **This is directly relevant to Ibotta's CPG audit findings.** The audit found CPG client tests showing ~5x inflated effects — a symptom of underpowering and possible observational bias. Calibrated MMMs are a more credible external measurement story for brand partners.
+3. **This is directly relevant when CPG client tests are underpowered.** Underpowered client tests can show greatly inflated effects (winner's curse) and can carry observational bias. Calibrated MMMs are a more credible external measurement story for brand partners.
 
 4. **Prior specification requires discipline.** The same risk flagged in `statsig-informed-bayesian-ab-testing.md` applies here: a stakeholder-influenced prior can make the model say what they want to hear. The prior must come from the experiment or documented industry data, not from the brand team's ROAS target.
 
 5. **Uncertainty propagation matters.** Don't collapse your experimental ROAS to a point estimate when setting the prior. Use the full confidence interval as the prior's standard deviation — otherwise you're expressing false certainty.
 
 ## Scope Note
-This paper is at the edge of this plugin's core scope (A/B testing program practices). It belongs here because it directly connects A/B experiment results to a practical measurement problem Ibotta faces with CPG clients. It is **not** a guide to running A/B tests — it's a guide to what to do with A/B results when the experiments themselves are underpowered.
+This paper is at the edge of this plugin's core scope (A/B testing program practices). It belongs here because it directly connects A/B experiment results to a practical measurement problem a promotions platform faces with CPG clients. It is **not** a guide to running A/B tests — it's a guide to what to do with A/B results when the experiments themselves are underpowered.
 
 ## Action Items / Things to Read
 - Read alongside `knowledge-base/papers/objective-bayesian-ab-testing-deng.md` — similar empirical Bayes philosophy applied to a different problem
-- See `skills/experiment-strategy/references/incrementality.md` for the Ibotta incrementality measurement context
-- The CPG post-hoc power analysis case study in Confluence (Emma English) is the direct Ibotta use case for this paper
+- See `skills/experiment-strategy/references/incrementality.md` for the incrementality measurement context
 
 ## Tags
 bayesian, incrementality, quasi-experimental, causal-inference, marketing-measurement, roas, mmm

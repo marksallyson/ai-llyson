@@ -22,7 +22,7 @@ Tang's 2010 KDD paper solved a problem that every team running more than a handf
 
 ## Takeaways for Practice
 - **Read the 2010 KDD paper before evaluating or designing any experiment assignment system.** It's 12 pages; it answers the "can we run two experiments on the same users at the same time?" question definitively.
-- **The layers concept directly applies to Ibotta's experiment scheduling.** If an offer value test and a notification test are running simultaneously, they should be in independent layers so users can be in both without the combination being a confound. Explicitly map this out in your experiment calendar.
+- **The layers concept directly applies to your platform's experiment scheduling.** If an offer value test and a notification test are running simultaneously, they should be in independent layers so users can be in both without the combination being a confound. Explicitly map this out in your experiment calendar.
 - **Tang's contribution to the book is the Google perspective on infrastructure** — read her sections alongside Kohavi's Microsoft sections to understand how similar principles manifest differently at different companies.
 - **The 2010 paper's "orthogonality" concept** — experiments in different layers are statistically independent because users are re-randomized at each layer — is a key insight for understanding why having many concurrent experiments doesn't inherently bias results if the system is designed correctly.
 

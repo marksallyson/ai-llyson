@@ -45,14 +45,14 @@ Don't use mutual exclusion as a blanket rule. Run experiments concurrently, and 
 
 1. **This is the practical implementation of Microsoft's "call to relax."** Microsoft said interactions are rare; Statsig shows you how to confirm that in your own data.
 
-2. **The 4-group split requires the overlapping population to be large enough.** If your concurrent tests have small eligible populations (e.g., both targeting ~3,000 users), the interaction detection cell (treatment A × treatment B) may be too small to have power. At Ibotta, this is worth checking before relying on the method.
+2. **The 4-group split requires the overlapping population to be large enough.** If your concurrent tests have small eligible populations (e.g., both targeting ~3,000 users), the interaction detection cell (treatment A × treatment B) may be too small to have power. At your platform, this is worth checking before relying on the method.
 
 3. **Implement this as a standard post-analysis check**, not a special investigation. Any time two tests ran concurrently on overlapping populations, run the 2×2 as part of the standard readout.
 
 4. **The test that matters most: did the combined effect differ significantly from the sum?** A non-significant difference is a clean bill of health for the concurrent design.
 
-## Ibotta Application
-For the Walmart linking tests specifically: the eligible populations (unlinked users vs. expiring-linked users) are mutually exclusive by definition, so this detection method isn't needed there. But for any two tests running simultaneously on the general user population (e.g., home screen test + notification test), this is the right tool to verify independence.
+## Application to a Promotions/Cashback Platform
+When two tests have eligible populations that are mutually exclusive by definition (for example, unlinked users vs. users with an expiring link), this detection method isn't needed. But for any two tests running simultaneously on the general user population (e.g., home screen test + notification test), this is the right tool to verify independence.
 
 ## Tags
 concurrent-experiments, overlapping-experiments, interaction-effects, platform, statistical-methods, multiple-testing

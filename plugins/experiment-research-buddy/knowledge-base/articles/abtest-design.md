@@ -62,7 +62,7 @@ If you're going to use one, use GoodUI. If you specifically need mobile/SaaS pay
 
 ## Takeaways for Practice
 1. **Do not cite effect sizes from this site in any analysis or proposal.** +190% conversion will be immediately questioned and will undermine your credibility.
-2. **Use it only for generating hypotheses in mobile/SaaS onboarding and paywall contexts** — surfaces that are somewhat adjacent to Ibotta's offer and loyalty mechanics.
+2. **Use it only for generating hypotheses in mobile/SaaS onboarding and paywall contexts** — surfaces that are somewhat adjacent to your platform's offer and loyalty mechanics.
 3. **The three credible entries (Duolingo streaks, Pinterest pre-signup, TikTok deferred signup) are worth knowing.** These patterns have independent corroboration.
 4. **The wins-only framing is a trap.** Every test shown "worked." Real experimentation has a roughly 10-30% win rate. If you design experiments expecting these effect sizes, you will be consistently disappointed and may wrongly conclude your instrumentation is broken.
 5. **Cross-reference anything interesting against the company's actual engineering blog** before acting on it. If Duolingo published something about streak mechanics, read that — not a three-line summary on abtest.design.

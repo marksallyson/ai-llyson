@@ -12,7 +12,7 @@ added: 2026-06-04
 Statsig is a warehouse-native experimentation platform founded by Vijaye Raji (ex-Facebook VP of Product Infrastructure). Their customers include OpenAI, Notion, and dozens of mid-size tech companies. Their engineering blog is one of the best sources of practitioner-level content on experiment statistics, sequential testing, and platform design.
 
 ## Why They Matter
-Statsig is the best current option for a team that wants a rigorous, warehouse-native experimentation platform without building from scratch. For Ibotta, Statsig's warehouse-native architecture (experiments run on your own data warehouse, no data leaves your infrastructure) is directly relevant for compliance and data governance reasons. Their blog publishes unusually rigorous content — not vendor marketing, but technical deep-dives written by ex-Facebook and ex-Microsoft statisticians.
+Statsig is the best current option for a team that wants a rigorous, warehouse-native experimentation platform without building from scratch. For your platform, Statsig's warehouse-native architecture (experiments run on your own data warehouse, no data leaves your infrastructure) is directly relevant for compliance and data governance reasons. Their blog publishes unusually rigorous content — not vendor marketing, but technical deep-dives written by ex-Facebook and ex-Microsoft statisticians.
 
 ## Key Contributions
 - **Warehouse-native architecture**: experiment assignment, exposure logging, and metric computation all run on top of your existing data warehouse (Snowflake, BigQuery, Databricks); no data egress required
@@ -23,10 +23,10 @@ Statsig is the best current option for a team that wants a rigorous, warehouse-n
 - **Feature gates + experiments unified**: feature flag management and experiment assignment are the same system; every feature rollout is experiment-ready by default
 
 ## Takeaways for Practice
-1. **If Ibotta is evaluating experimentation platforms, Statsig is worth a serious pilot** — particularly because warehouse-native means Ibotta's offer/transaction data never leaves the data warehouse, which matters for brand partner data agreements.
+1. **If your team is evaluating experimentation platforms, Statsig is worth a serious pilot** — particularly because warehouse-native means your platform's offer/transaction data never leaves the data warehouse, which matters for brand partner data agreements.
 2. **Statsig's blog posts on CUPED implementation are the clearest technical explanation available** of how CUPED works in a production system. Read these before implementing CUPED in-house to understand the edge cases (dilution, covariate selection, regression to the mean artifacts).
-3. **The unified feature flag + experiment system means every feature launch can have a holdout by default.** This is the right architecture for Ibotta. Even if a feature isn't being formally tested, having a holdout costs almost nothing and gives you a retrospective counterfactual if the feature underperforms.
-4. **Statsig's metric library concept — centrally defined, version-controlled metrics shared across all experiments — solves the "every team computes revenue differently" problem.** If Ibotta has inconsistent metric definitions across teams, this is the pattern to adopt, even without Statsig.
+3. **The unified feature flag + experiment system means every feature launch can have a holdout by default.** This is the right architecture for your platform. Even if a feature isn't being formally tested, having a holdout costs almost nothing and gives you a retrospective counterfactual if the feature underperforms.
+4. **Statsig's metric library concept — centrally defined, version-controlled metrics shared across all experiments — solves the "every team computes revenue differently" problem.** If your team has inconsistent metric definitions across teams, this is the pattern to adopt, even without Statsig.
 5. **Read the Statsig blog before building any custom experimentation tooling.** Their engineers have solved problems you'll encounter, and their posts document the solutions.
 
 ## Action Items / Things to Read
@@ -50,7 +50,7 @@ Cross-posted on the Microsoft Fabric Blog: https://blog.fabric.microsoft.com/en-
 
 **Why it matters:** This is the closest thing to a turnkey warehouse-native experimentation platform for shops already on the Microsoft data stack (Azure Synapse, Fabric, Power BI). The no-data-movement architecture means experiment data never leaves your governed environment — critical for teams with strict data residency or brand-partner contractual constraints. It also lowers the barrier for teams that have been "planning to build warehouse-native experimentation" but haven't gotten there.
 
-**Ibotta relevance:** If Ibotta's stack includes any Microsoft Fabric or Azure components, this is worth evaluating immediately. Even if Ibotta is primarily on Databricks, the Statsig/Fabric integration signals that warehouse-native is now table stakes for experimentation platforms — and worth asking whether the current Ibotta experimentation setup achieves the same properties (no data egress, compute on governed data, centralized metric definitions).
+**Relevance for a promotions/cashback platform:** If your platform's stack includes any Microsoft Fabric or Azure components, this is worth evaluating immediately. Even if your team is primarily on Databricks, the Statsig/Fabric integration signals that warehouse-native is now table stakes for experimentation platforms — and worth asking whether the current your platform experimentation setup achieves the same properties (no data egress, compute on governed data, centralized metric definitions).
 
 **Tags added:** microsoft-fabric, warehouse-native, platform-update, onelake
 
@@ -64,7 +64,7 @@ Cross-posted on the Microsoft Fabric Blog: https://blog.fabric.microsoft.com/en-
 
 **Why it matters:** The meta-analysis capability operationalizes something most teams aspire to but rarely execute: learning *across* experiments, not just *from* individual experiments. The classic problem is that each experiment answers a point question — "did this feature work?" — but the corpus of experiments collectively holds far more signal about users and product levers than any individual result. Meta-analysis is how you extract it. The knowledge base addresses the equally common problem of running redundant experiments or missing that a related test was already done by another team.
 
-**Ibotta relevance:** At scale, Ibotta runs experiments across offer categories, user segments, and retailer contexts. A meta-analysis view across those experiments would surface patterns like "BOGO offers consistently underperform cash-back offers in the grocery category" or "weekend sessions show 2× the lift from notification experiments" — insights that are invisible when experiments are analyzed in isolation. Worth evaluating even if Ibotta isn't fully on Statsig, as the underlying methodology is adoptable in any data warehouse.
+**Relevance for a promotions/cashback platform:** At scale, your platform runs experiments across offer categories, user segments, and retailer contexts. A meta-analysis view across those experiments would surface patterns like "BOGO offers consistently underperform cash-back offers in the grocery category" or "weekend sessions show 2× the lift from notification experiments" — insights that are invisible when experiments are analyzed in isolation. Worth evaluating even if your team isn't fully on Statsig, as the underlying methodology is adoptable in any data warehouse.
 
 **Tags added:** experimental-meta-analysis, knowledge-base, cross-experiment-learning, insights
 
@@ -79,7 +79,7 @@ Cross-posted on the Microsoft Fabric Blog: https://blog.fabric.microsoft.com/en-
 
 **Why it matters:** The original engineering team that built Statsig's reputation — rapid iteration, warehouse-native architecture, rigorous stats engine — is now at OpenAI building different things. Amplitude manages the platform with a product-analytics-first strategic agenda rather than Statsig's experimentation-first one. The warehouse-native architecture is preserved for now, but the product roadmap is Amplitude's to set. Phase 1 is plumbing — data connectors. The more interesting question is whether the combined Amplitude + Statsig product becomes the best end-to-end "instrument, analyze, experiment" platform, or whether the two codebases drift under competing priorities. VWO, Eppo (now Datadog), and GrowthBook all noted this as a competitive opening, especially for customers who chose Statsig for its engineering-led culture.
 
-**Ibotta relevance:** Ibotta should update its experimentation platform evaluation with this changed landscape. The question is no longer "Statsig vs. Eppo vs. GrowthBook" but "Amplitude + Statsig (integrated) vs. standalone experimentation platforms vs. build in-house on Databricks." The warehouse-native data story is intact. The question is whether Amplitude's roadmap will deepen the stats engine or drift toward analytics product features. Worth checking the Phase 2 roadmap details when they're announced in Q3 2026.
+**Relevance for a promotions/cashback platform:** Your team should update its experimentation platform evaluation with this changed landscape. The question is no longer "Statsig vs. Eppo vs. GrowthBook" but "Amplitude + Statsig (integrated) vs. standalone experimentation platforms vs. build in-house on Databricks." The warehouse-native data story is intact. The question is whether Amplitude's roadmap will deepen the stats engine or drift toward analytics product features. Worth checking the Phase 2 roadmap details when they're announced in Q3 2026.
 
 **Tags added:** platform-acquisition, amplitude, openai, warehouse-native, platform-update, platform-consolidation
 
@@ -94,7 +94,7 @@ Cross-posted on the Microsoft Fabric Blog: https://blog.fabric.microsoft.com/en-
 
 **Why it matters:** This directly attacks one of the most persistent problems in experimentation: choosing a short-term proxy metric that actually predicts your long-term primary metric. The classic problem is that conversion (the metric you care about) is hard to move statistically — it takes a lot of traffic and time. If you could find a faster-moving metric that correlates tightly with conversion across your historical experiments, you could run faster tests and still learn what you care about. Statsig's metric correlation chart makes this analysis visual and accessible to non-statisticians. The key distinction from a simple correlation analysis: each data point is an *experiment's treatment effect* on both metrics, not raw user-level correlation — so it controls for confounders by construction.
 
-**Ibotta relevance:** Ibotta's primary metric for offer experiments is likely redemption rate — a conversion event that requires the user to complete a purchase, which is rare and slow. Faster proxy candidates might include: offer saves/favorites, app session time, category browse events, or push notification open rate. Running a metric correlation analysis across historical offer tests would tell you which of these proxies actually moves when redemption moves — giving Ibotta a faster-measurable signal for future experiments without sacrificing connection to the outcome that matters.
+**Relevance for a promotions/cashback platform:** Your platform's primary metric for offer experiments is likely redemption rate — a conversion event that requires the user to complete a purchase, which is rare and slow. Faster proxy candidates might include: offer saves/favorites, app session time, category browse events, or push notification open rate. Running a metric correlation analysis across historical offer tests would tell you which of these proxies actually moves when redemption moves — giving your platform a faster-measurable signal for future experiments without sacrificing connection to the outcome that matters.
 
 **Tags added:** metric-design, proxy-metrics, experimental-meta-analysis, cross-experiment-learning
 
@@ -115,7 +115,7 @@ Cross-posted on the Microsoft Fabric Blog: https://blog.fabric.microsoft.com/en-
 
 **Why it matters:** Teams treat sample size as a fixed constraint — "we need 500k users for 80% power" — when it's actually a function of the metric design. Changing the metric (carefully) can halve the required traffic. The caveat is that metric transformation has to be pre-specified and validated; you can't transform the metric after seeing the data.
 
-**Ibotta relevance:** Ibotta's offer redemption rate is a classic heavy-tailed conversion metric (most users don't redeem; a few redeem many times; one $500 Walmart receipt inflates user-level totals). Winsorizing at the 99th percentile — and validating that the capped metric is still a valid proxy for what you care about — could meaningfully reduce experiment runtime for offer-level tests. This is a low-cost technique to try before asking for more traffic or longer experiments.
+**Relevance for a promotions/cashback platform:** Your platform's offer redemption rate is a classic heavy-tailed conversion metric (most users don't redeem; a few redeem many times; one $500 grocery receipt inflates user-level totals). Winsorizing at the 99th percentile — and validating that the capped metric is still a valid proxy for what you care about — could meaningfully reduce experiment runtime for offer-level tests. This is a low-cost technique to try before asking for more traffic or longer experiments.
 
 **Tags added:** variance-reduction, metric-design, sample-size, heavy-tailed, proxy-metrics
 
@@ -130,7 +130,7 @@ Cross-posted on the Microsoft Fabric Blog: https://blog.fabric.microsoft.com/en-
 
 **Why it matters:** Most DS teams have a mental model of "A/B test or nothing," and this post gives them vocabulary for two other options (interference-aware designs, quasi-experimental methods) that are directly relevant to marketplace platforms. The framing is accessible — it names the problem before the solution — which makes it useful for educating non-technical stakeholders on why a simple A/B isn't always the right tool.
 
-**Ibotta relevance:** Ibotta's two-sided marketplace creates exactly the interference conditions this post addresses. An offer experiment that changes the number of redemptions in a region may affect retailer fulfillment capacity, which affects *all* users in that region — violating the SUTVA assumption underlying standard A/B tests. Switchback designs (alternating treatment and control periods) are the right tool here. This post is a useful starting point for building that case internally.
+**Relevance for a promotions/cashback platform:** Your platform's two-sided marketplace creates exactly the interference conditions this post addresses. An offer experiment that changes the number of redemptions in a region may affect retailer fulfillment capacity, which affects *all* users in that region — violating the SUTVA assumption underlying standard A/B tests. Switchback designs (alternating treatment and control periods) are the right tool here. This post is a useful starting point for building that case internally.
 
 **Tags added:** two-sided-markets, interference, switchback, cluster-randomization, synthetic-control, quasi-experimental, sample-size, sequential-testing
 
@@ -145,7 +145,7 @@ Cross-posted on the Microsoft Fabric Blog: https://blog.fabric.microsoft.com/en-
 
 **Why it matters:** The multiple comparisons problem is the single most common way statistically literate teams produce misleading results — not through p-hacking in the stereotyped sense, but through routine practices like "checking all metrics" and "looking at how it performed for mobile users." This post names the mechanism clearly and recommends the right corrective (pre-specification of primary + Benjamini-Hochberg for guardrails). It also implicitly calls out the vendor problem: platforms that show you 20 metrics all flagged for significance without applying any correction are giving you a false sense of rigor.
 
-**Ibotta relevance:** Ibotta offer experiments likely monitor multiple metrics simultaneously (redemption rate, session count, GMV, DAU, push notification CTR). If the experimentation platform reports all of these without a multiple-comparison correction, statistically significant "wins" on secondary metrics should be treated as exploratory findings, not confirmatory results. This post gives the vocabulary to have that conversation with stakeholders who ask "but it was significant, wasn't it?"
+**Relevance for a promotions/cashback platform:** Offer experiments likely monitor multiple metrics simultaneously (redemption rate, session count, GMV, DAU, push notification CTR). If the experimentation platform reports all of these without a multiple-comparison correction, statistically significant "wins" on secondary metrics should be treated as exploratory findings, not confirmatory results. This post gives the vocabulary to have that conversation with stakeholders who ask "but it was significant, wasn't it?"
 
 **Tags added:** multiple-testing, false-positive, type-i-error, metric-design, guardrail-metrics, frequentist-vs-bayesian
 
@@ -160,7 +160,7 @@ Cross-posted on the Microsoft Fabric Blog: https://blog.fabric.microsoft.com/en-
 
 **Why it matters:** This release formalizes the idea that AI agents — not just human analysts — are first-class operators of experimentation infrastructure. An agent with MCP v3 access can read experiment results, create new feature gates, update rollout percentages, and query metric definitions, all within the user's permission scope. The governance architecture (double-check permissions, scoped discovery) is the right design for teams worried about an AI agent doing something irreversible. The 43% token reduction matters practically: fewer tokens per operation means more agentic loops fit in a context window and costs stay manageable.
 
-**Ibotta relevance:** If Ibotta evaluates Statsig (now under Amplitude stewardship), MCP v3 opens a path to agentic workflows: a DS could instruct Claude to monitor a set of running experiments, surface metrics that are near significance, and draft a recommendation — without touching the Statsig UI. The double-permission model means that read-only agents can't accidentally touch a running experiment. Worth tracking this trend: within 12–18 months, most major experimentation platforms will have similar agent interfaces, and the governance design will differ significantly between vendors.
+**Relevance for a promotions/cashback platform:** If your team evaluates Statsig (now under Amplitude stewardship), MCP v3 opens a path to agentic workflows: a DS could instruct Claude to monitor a set of running experiments, surface metrics that are near significance, and draft a recommendation — without touching the Statsig UI. The double-permission model means that read-only agents can't accidentally touch a running experiment. Worth tracking this trend: within 12–18 months, most major experimentation platforms will have similar agent interfaces, and the governance design will differ significantly between vendors.
 
 **Tags added:** agentic-experimentation, agentic-ai, feature-flags, platform-update, amplitude
 
@@ -175,7 +175,7 @@ Cross-posted on the Microsoft Fabric Blog: https://blog.fabric.microsoft.com/en-
 
 **Why it matters (context):** Statsig's monthly roundups are the best way to track what the combined Amplitude+Statsig platform is actually shipping versus what the Phase 1/Phase 2 roadmap promised. The framing "speeding up learning" suggests the September focus was on analysis latency (how fast you get results after an experiment ends) and decision tooling (how you convert a result into a launch or kill decision), rather than new statistical methods. The specific features are documented in the post itself; notable ones to watch for: cross-platform experiment views (Statsig features + Amplitude data in one dashboard), updated sequential testing readouts, and metric annotation tools.
 
-**Ibotta relevance:** If Ibotta is evaluating or using Statsig, the monthly roundup is the right document to track actual platform progress vs. the pre-acquisition promises about Amplitude+Statsig integration. As of September 2026, the two products are in "Phase 1" (data connectors), with Phase 2 (deeper workflow unification) still forthcoming.
+**Relevance for a promotions/cashback platform:** If your team is evaluating or using Statsig, the monthly roundup is the right document to track actual platform progress vs. the pre-acquisition promises about Amplitude+Statsig integration. As of September 2026, the two products are in "Phase 1" (data connectors), with Phase 2 (deeper workflow unification) still forthcoming.
 
 **Tags added:** platform-update, amplitude, platform-consolidation, warehouse-native
 
@@ -196,7 +196,7 @@ Key guidance:
 
 **Why it matters:** Sequential testing is widely misunderstood. Teams either avoid it entirely ("peeking is always wrong") or adopt it carelessly ("we turned on sequential testing so now we can check every day"). This post provides the nuance that's missing in most vendor documentation: *sequential testing is a power-for-flexibility tradeoff*, and the flexibility is only worth paying for when early decisions matter commercially. The explicit list of when *not* to use it is the most valuable part — rare for a vendor's own documentation to say "this isn't always right for you."
 
-**Ibotta relevance:** Offer experiments at Ibotta likely have natural use cases for sequential testing — a new offer mechanic that is either clearly working or clearly not within 2–3 weeks, where waiting a full 4-week runtime is commercially expensive if the result is already visible. The caveat: if Ibotta monitors multiple metrics per experiment (redemption rate, session count, AOV, retention), running sequential tests on all of them simultaneously without correction will inflate false positives. Designate a single ship-decision metric and use sequential testing on that; treat secondary metrics as fixed-horizon monitored outcomes.
+**Relevance for a promotions/cashback platform:** Offer experiments likely have natural use cases for sequential testing — a new offer mechanic that is either clearly working or clearly not within 2–3 weeks, where waiting a full 4-week runtime is commercially expensive if the result is already visible. The caveat: if your team monitors multiple metrics per experiment (redemption rate, session count, AOV, retention), running sequential tests on all of them simultaneously without correction will inflate false positives. Designate a single ship-decision metric and use sequential testing on that; treat secondary metrics as fixed-horizon monitored outcomes.
 
 **Tags added:** sequential-testing, always-valid-inference, peeking, msprt, type-i-error, sample-size, false-positive, platform
 
@@ -213,7 +213,7 @@ Key guidance:
 
 **The competitive subtext:** VWO, Eppo (now Datadog Experiments), GrowthBook, and Spotify Confidence are all watching this. Datadog Experiments (Eppo) benefits most: it offers a similarly warehouse-native architecture with Datadog's sales motion and no integration complexity. GrowthBook 5.2 (released Nov 3) also shipped interleaving experiments and human-in-the-loop agentic flows, targeting mid-market teams that want warehouse-native without enterprise pricing.
 
-**Ibotta relevance:** If Ibotta is on a renewal cycle with Statsig or evaluating platforms, the Q3 earnings context matters: the platform is funded, stable, and not being wound down — but the vision of a tightly integrated Amplitude+Statsig "instrument, analyze, experiment" workflow won't arrive until 2027 at the earliest. Set expectations accordingly in any vendor roadmap conversation.
+**Relevance for a promotions/cashback platform:** If your team is on a renewal cycle with Statsig or evaluating platforms, the Q3 earnings context matters: the platform is funded, stable, and not being wound down — but the vision of a tightly integrated Amplitude+Statsig "instrument, analyze, experiment" workflow won't arrive until 2027 at the earliest. Set expectations accordingly in any vendor roadmap conversation.
 
 **Tags added:** platform-acquisition, amplitude, statsig, warehouse-native, platform-consolidation, platform-update
 
@@ -231,7 +231,7 @@ The post covers techniques including: restricting the experiment to users with h
 
 **Why it matters:** Most teams treat experiment eligibility as a fixed given — "everyone who uses feature X is in the experiment." This post reframes eligibility as a design choice with direct consequences for runtime and power. The key risk is generalizability: a test run only on "high-activity users" may overestimate the treatment effect relative to all users, so the post addresses when targeting is appropriate (when the team genuinely only cares about the high-activity subgroup) versus when it creates a validity problem (when the goal is population-level inference).
 
-**Ibotta relevance:** Offer experiments at Ibotta have natural targeting opportunities: users who have previously redeemed in the relevant category, users in a particular retailer's footprint, users with high session frequency, or users in a specific DMA. Targeting the experiment to the relevant sub-population — rather than all app users — could meaningfully shrink required sample sizes for niche offer tests, where eligible populations are already small. The generalizability caveat applies: results from heavy-redeemer experiments shouldn't be used to forecast incremental redemptions across the full user base.
+**Relevance for a promotions/cashback platform:** Offer experiments have natural targeting opportunities: users who have previously redeemed in the relevant category, users in a particular retailer's footprint, users with high session frequency, or users in a specific DMA. Targeting the experiment to the relevant sub-population — rather than all app users — could meaningfully shrink required sample sizes for niche offer tests, where eligible populations are already small. The generalizability caveat applies: results from heavy-redeemer experiments shouldn't be used to forecast incremental redemptions across the full user base.
 
 **Tags added:** sample-size, experiment-velocity, stratification, targeting, hte, metric-design
 
@@ -246,7 +246,7 @@ The post covers techniques including: restricting the experiment to users with h
 
 **Why it matters:** Most teams building AI agents treat evals as the final quality gate. Statsig's framing correctly identifies the gap: a great eval score on a held-out benchmark doesn't tell you whether users prefer the agent's behavior, whether the agent's actions drive business outcomes, or whether costs (latency, API spend) are acceptable at production scale. The right workflow is a funnel: eval confirms the model does what you intended; A/B experiment confirms that what you intended moves the metric. Without the experiment layer, teams are flying blind on impact.
 
-**Ibotta relevance:** Ibotta's AI-powered features — offer personalization models, smart notification timing, AI-generated offer copy — all face this exact evaluation gap. An LLM-generated headline might score perfectly on a relevance eval but underperform on actual offer saves or redemption rates. The agent experimentation workflow gives Ibotta a path to validate AI features end-to-end: eval → trace → experiment.
+**Relevance for a promotions/cashback platform:** Your platform's AI-powered features — offer personalization models, smart notification timing, AI-generated offer copy — all face this exact evaluation gap. An LLM-generated headline might score perfectly on a relevance eval but underperform on actual offer saves or redemption rates. The agent experimentation workflow gives your platform a path to validate AI features end-to-end: eval → trace → experiment.
 
 **Tags added:** agentic-experimentation, agentic-ai, llm-evals, platform-update, amplitude
 
@@ -261,6 +261,6 @@ The post covers techniques including: restricting the experiment to users with h
 
 **Why it matters:** This is a rare first-person account of what it's actually like to build and validate an AI agent for a technical user base. The "agentic product is tested on the same platform it's built for" loop is the right answer to the question of how you evaluate whether Statbot got better — and it models a methodology any DS team building internal AI tools should adopt.
 
-**Ibotta relevance:** If Ibotta builds internal AI assistants for analysts (experiment monitoring agents, metric anomaly detectors, query assistants), the design lessons here — build for experts, tolerate no confident errors, test with the same infrastructure you use for other products — apply directly. The technical user tolerance for AI error is near zero; the agent has to be right, not just fast.
+**Relevance for a promotions/cashback platform:** If your team builds internal AI assistants for analysts (experiment monitoring agents, metric anomaly detectors, query assistants), the design lessons here — build for experts, tolerate no confident errors, test with the same infrastructure you use for other products — apply directly. The technical user tolerance for AI error is near zero; the agent has to be right, not just fast.
 
 **Tags added:** agentic-experimentation, agentic-ai, platform-update, llm-evals

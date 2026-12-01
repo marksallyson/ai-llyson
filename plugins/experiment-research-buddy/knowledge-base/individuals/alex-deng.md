@@ -23,9 +23,9 @@ Deng's CUPED paper is one of the highest-ROI reads in the field: it describes a 
 - **Multiple testing corrections**: practical guidance on handling multiple metrics in a single experiment without inflating false discovery rate
 
 ## Takeaways for Practice
-- **Implement CUPED immediately for every Ibotta experiment using prior-period redemption rate as the covariate.** Deng's original paper is 8 pages and includes the formula. The implementation is: (1) regress outcome on pre-period covariate, (2) subtract fitted values from outcome, (3) run t-test on residuals. 30-minute implementation for 20-50% variance reduction.
+- **Implement CUPED immediately for every experiment using prior-period redemption rate as the covariate.** Deng's original paper is 8 pages and includes the formula. The implementation is: (1) regress outcome on pre-period covariate, (2) subtract fitted values from outcome, (3) run t-test on residuals. 30-minute implementation for 20-50% variance reduction.
 - **Read "A/B Testing Intuition Busters" when you're about to pre-register an experiment you're confident about.** It will make you less confident, which is correct.
-- **Deng's outlier/Winsorization work is directly applicable to Ibotta GMV experiments.** A small number of extremely high-value users will dominate variance. Pre-register Winsorization at the 99th percentile of the distribution before the experiment launches.
+- **Deng's outlier/Winsorization work is directly applicable to GMV experiments.** A small number of extremely high-value users will dominate variance. Pre-register Winsorization at the 99th percentile of the distribution before the experiment launches.
 - **His work on regression to the mean matters for user segmentation experiments.** If you're targeting "low engagement users" (defined by recent behavior) and measuring re-engagement, you're selecting a cohort that would regress to the mean regardless of treatment. Use a pre-treatment period from before the selection period to avoid this.
 - His papers are all on exp-platform.com and Google Scholar — freely available.
 

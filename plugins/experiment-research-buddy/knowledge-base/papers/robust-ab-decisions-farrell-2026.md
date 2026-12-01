@@ -28,15 +28,15 @@ Almost every team that runs A/B tests uses the same two-step pipeline: (1) test 
 
 ## Takeaways for Practice
 
-1. **Stop treating "statistically significant" as synonymous with "deploy."** Statistical significance tells you the lift was detectable in your sample. The Robust A/B Decisions framework asks the harder question: given that the experiment is a sample and deployment is a population, how confident are you the lift will hold? For Ibotta offer experiments where sample sizes are limited and revenue metrics are heavy-tailed, this distinction matters.
+1. **Stop treating "statistically significant" as synonymous with "deploy."** Statistical significance tells you the lift was detectable in your sample. The Robust A/B Decisions framework asks the harder question: given that the experiment is a sample and deployment is a population, how confident are you the lift will hold? For offer experiments where sample sizes are limited and revenue metrics are heavy-tailed, this distinction matters.
 
-2. **Variance matters to deployment decisions, not just power calculations.** The DRO decision rule penalizes high-variance outcomes because distributional shifts matter more when outcomes are volatile. For Ibotta: if two offers have similar mean lifts but different variance profiles, the DRO rule will favor the more stable one — which is the right economic choice.
+2. **Variance matters to deployment decisions, not just power calculations.** The DRO decision rule penalizes high-variance outcomes because distributional shifts matter more when outcomes are volatile. For your platform: if two offers have similar mean lifts but different variance profiles, the DRO rule will favor the more stable one — which is the right economic choice.
 
 3. **The trust parameter is a useful forcing function for conversations with stakeholders.** Before deploying a feature, the DRO framework asks: "How similar do you expect the deployment population to be to the experiment population?" A trust parameter of zero = total uncertainty, revert to priors. A high trust parameter = the experiment was representative. Making this explicit clarifies when you can trust experiment results.
 
 4. **This framework is especially relevant for one-time or irreversible deployments.** Standard A/B tests implicitly assume you can roll back. Irreversible changes (pricing structure, offer redemption mechanics, contract terms) warrant conservative deployment rules. The DRO rule provides a principled, not arbitrary, way to be conservative.
 
-5. **Validated on advertising experiments, directly applicable to offer-level testing.** Ibotta's offer tests are structurally similar to advertising experiments: a treatment (new offer design, new incentive level, new copy) applied to a user segment with a revenue or conversion outcome that is right-skewed. The 552-experiment validation is strong evidence the method transfers.
+5. **Validated on advertising experiments, directly applicable to offer-level testing.** Your platform's offer tests are structurally similar to advertising experiments: a treatment (new offer design, new incentive level, new copy) applied to a user segment with a revenue or conversion outcome that is right-skewed. The 552-experiment validation is strong evidence the method transfers.
 
 ## Action Items / Things to Read
 - Paper (arXiv): https://arxiv.org/abs/2609.07633

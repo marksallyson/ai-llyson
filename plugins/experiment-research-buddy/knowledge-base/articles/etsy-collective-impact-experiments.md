@@ -39,7 +39,7 @@ The sum of individual experiment wins overstates actual collective impact. The r
 
 4. **This is a program-health metric, not an experiment metric.** It doesn't tell you which test was wrong — it tells you whether your testing program is calibrated. If collective impact is 60% of summed wins, you have a systematic overestimation problem worth diagnosing.
 
-5. **For Ibotta:** A formal global holdout is probably premature (Walk-stage programs typically don't have enough concurrent experiments to make it meaningful). But the conceptual lesson applies now: be skeptical of naively summing experiment wins when reporting program impact to leadership.
+5. **For your platform:** A formal global holdout is probably premature (Walk-stage programs typically don't have enough concurrent experiments to make it meaningful). But the conceptual lesson applies now: be skeptical of naively summing experiment wins when reporting program impact to leadership.
 
 ## Related Reading
 - `articles/eppo-rethinking-experimental-impact.md` — Sven Schmit's analysis of why summing wins overstates impact, with proposed fixes

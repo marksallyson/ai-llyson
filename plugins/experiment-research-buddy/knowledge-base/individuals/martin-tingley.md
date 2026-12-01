@@ -12,7 +12,7 @@ added: 2026-06-04
 Martin Tingley is a research scientist at Netflix who leads much of the causal inference and experimentation methodology work. He and the broader Netflix experimentation team (Wenjing Zheng, Mike Lindon, and others) have published extensively on computational causal inference, GLM-based variance reduction, and modular experiment infrastructure.
 
 ## Why They Matter
-Netflix's team publishes some of the most technically sophisticated practitioner content in the field, at a level that bridges academic causal inference and production systems. Tingley's work on GLM-based variance reduction is directly applicable to Ibotta because Ibotta's primary outcomes (did the user redeem?) are binary — standard CUPED assumes a continuous outcome, which is wrong. His work shows how to do variance reduction correctly for binary and count outcomes. The modular inference infrastructure papers are also a useful reference for any team building or evaluating an experimentation platform.
+Netflix's team publishes some of the most technically sophisticated practitioner content in the field, at a level that bridges academic causal inference and production systems. Tingley's work on GLM-based variance reduction is directly applicable to your platform because your platform's primary outcomes (did the user redeem?) are binary — standard CUPED assumes a continuous outcome, which is wrong. His work shows how to do variance reduction correctly for binary and count outcomes. The modular inference infrastructure papers are also a useful reference for any team building or evaluating an experimentation platform.
 
 ## Key Contributions
 - **GLM-based variance reduction**: extends CUPED and other covariate adjustment methods to generalized linear models (logistic regression for binary outcomes, Poisson for counts); shows larger efficiency gains than OLS-based CUPED for non-continuous outcomes
@@ -23,10 +23,10 @@ Netflix's team publishes some of the most technically sophisticated practitioner
 - **Collaboration with academic causal inference community**: Tingley's work bridges the gap between academic potential outcomes framework and production experiments
 
 ## Takeaways for Practice
-- **Read the GLM-based variance reduction paper before implementing CUPED for Ibotta's redemption rate experiments.** The standard CUPED derivation assumes a continuous outcome and OLS. For binary redemption (0/1), logistic regression-based covariate adjustment (ANCOVA/regression adjustment) is more efficient. The difference matters in small samples.
+- **Read the GLM-based variance reduction paper before implementing CUPED for your platform's redemption rate experiments.** The standard CUPED derivation assumes a continuous outcome and OLS. For binary redemption (0/1), logistic regression-based covariate adjustment (ANCOVA/regression adjustment) is more efficient. The difference matters in small samples.
 - **"Computational Causal Inference at Netflix" is worth reading end-to-end** as a model for what a mature causal inference stack looks like. It's written for practitioners and is unusually honest about implementation complexity.
-- **The modular inference architecture — log assignment and exposure separately; apply estimator post-hoc — is the right design for Ibotta's long-run experiment logging infrastructure.** Implementing this now means you can apply better estimators later without retroactively re-analyzing old experiments.
-- **Tingley's work on personalization × experimentation interaction is relevant** if Ibotta's offer ranking algorithm is personalized. If the algorithm is changing (or being tested), you need to be explicit about whether you're measuring the algorithm's ATE or the interaction of the algorithm × a specific feature.
+- **The modular inference architecture — log assignment and exposure separately; apply estimator post-hoc — is the right design for your platform's long-run experiment logging infrastructure.** Implementing this now means you can apply better estimators later without retroactively re-analyzing old experiments.
+- **Tingley's work on personalization × experimentation interaction is relevant** if your platform's offer ranking algorithm is personalized. If the algorithm is changing (or being tested), you need to be explicit about whether you're measuring the algorithm's ATE or the interaction of the algorithm × a specific feature.
 - **Follow the Netflix Tech Blog for methodology posts** — filter for posts on experimentation and causal inference; they publish 3-5 per year at high quality.
 
 ## Action Items / Things to Read
@@ -47,7 +47,7 @@ binary-outcomes, causal-inference, glm, long-term-effects, modular-inference, ne
 
 **What they found:** Tingley co-authored this cross-industry workshop paper synthesizing consensus knowledge on the long-term evaluation problem. His role is one of the Netflix practitioners anchoring the empirical propositions to Netflix's actual long-run holdout experiment portfolio. Key findings: sign reversals rare; autosurrogate often hard to beat; experimentally-learned surrogates > observationally-learned; novelty effects concentrate in content quality, pricing, and hyper-monetization domains.
 
-**Why it matters for Ibotta:** Tingley's presence on this paper signals that Netflix's internal conclusions on long-term effects align with the broader industry consensus. For Ibotta, the most actionable finding is that standard offer feature experiments (UI changes, copy tests, offer sequencing) are unlikely to produce sign reversals, but pricing and reward structure changes warrant longer tests.
+**Why it matters for your platform:** Tingley's presence on this paper signals that Netflix's internal conclusions on long-term effects align with the broader industry consensus. For your platform, the most actionable finding is that standard offer feature experiments (UI changes, copy tests, offer sequencing) are unlikely to produce sign reversals, but pricing and reward structure changes warrant longer tests.
 
 **Full entry:** `papers/evaluating-long-term-industry-workshop-2026.md`
 

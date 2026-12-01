@@ -22,10 +22,10 @@ Most variance reduction literature (CUPED, CUPAC) implicitly assumes a continuou
 - **SIGIR 2026 Industry Track**: peer-reviewed by IR practitioners; grounded in a real production experiment system
 
 ## Takeaways for Practice
-1. **Check whether Ibotta's monetization metrics (cashback earned per user, offer redemption value) are heavy-tailed before choosing a variance reduction strategy.** Plot the distribution of per-user redemption amounts in any recent experiment. If the top 10% of users account for >50% of total redemption value, standard CUPED is losing power to the heavy tail.
+1. **Check whether your platform's monetization metrics (cashback earned per user, offer redemption value) are heavy-tailed before choosing a variance reduction strategy.** Plot the distribution of per-user redemption amounts in any recent experiment. If the top 10% of users account for >50% of total redemption value, standard CUPED is losing power to the heavy tail.
 2. **Stratify by pre-experiment spend tier, not just pre-experiment mean.** Create 3–5 user strata based on total cashback earned in the 4 weeks before the experiment. Run CUPED within each stratum. This is straightforward in Spark/SQL and doesn't require an ML model.
 3. **For offer-level experiments where high-value SKUs drive redemption, apply post-stratification by offer redemption category (premium vs. standard vs. everyday).** The same logic applies when heterogeneity is in the offer type rather than the user.
-4. **The 45% traffic reduction result means you can run shorter or smaller experiments to reach the same power.** For Ibotta brand partner experiments with small user populations, this matters directly.
+4. **The 45% traffic reduction result means you can run shorter or smaller experiments to reach the same power.** For brand partner experiments with small user populations, this matters directly.
 5. **Pair with CUPED, not instead of it.** Post-stratification captures between-group variance; CUPED captures within-group temporal correlation. Together they address different sources of variance.
 
 ## Action Items / Things to Read

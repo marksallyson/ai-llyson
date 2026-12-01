@@ -24,10 +24,10 @@ As teams accelerate product development using AI, there's an understandable temp
 
 ## Takeaways for Practice
 1. **Do not run "LLM experiments" as a replacement for real A/B tests on novel interventions.** LLM outputs systematically underestimate true human effects and the required assumptions cannot be verified in advance. Use LLMs to *generate* test hypotheses, not to *evaluate* them.
-2. **LLM-based pre-screening is defensible with calibration.** If Ibotta has a corpus of historical A/B tests with matched LLM evaluation scores, calibration can make LLM-based pre-screening useful for filtering out clearly bad variants before running real tests. The 39% → near-100% calibration result shows this is achievable.
+2. **LLM-based pre-screening is defensible with calibration.** If your team has a corpus of historical A/B tests with matched LLM evaluation scores, calibration can make LLM-based pre-screening useful for filtering out clearly bad variants before running real tests. The 39% → near-100% calibration result shows this is achievable.
 3. **Average multiple LLM draws per item, not just one.** If using LLMs in any evaluation role (not replacing A/B tests, but for internal QA or copy scoring), averaging 3–5 draws per item materially reduces variance.
 4. **The right mental model**: LLM evaluation is like a survey with a biased respondent pool — useful directional signal, not causal measurement. Plan accordingly.
-5. **For Ibotta specifically**: If the team is using LLMs to score offer copy, rank promotions, or evaluate creative before testing, treat those scores as inputs to hypothesis generation, not as experiment outcomes.
+5. **For a promotions/cashback platform specifically**: If the team is using LLMs to score offer copy, rank promotions, or evaluate creative before testing, treat those scores as inputs to hypothesis generation, not as experiment outcomes.
 
 ## Action Items / Things to Read
 - Full paper: https://arxiv.org/abs/2606.17165

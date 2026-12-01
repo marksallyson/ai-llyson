@@ -23,7 +23,7 @@ The "41 shades of blue" story is the canonical example of why HiPPO decisions lo
 - **Ads experimentation at scale**: Google Ads campaign-level experiments are a widely-used quasi-experiment framework available to any advertiser
 
 ## Takeaways for Practice
-1. **The overlapping layers model is the right mental model for thinking about simultaneous promotions.** If Ibotta is running an offer test and a notification test simultaneously, they need to be in independent layers or you'll have interaction effects that muddy both results. Think explicitly about which experiments can co-exist and which cannot.
+1. **The overlapping layers model is the right mental model for thinking about simultaneous promotions.** If your team is running an offer test and a notification test simultaneously, they need to be in independent layers or you'll have interaction effects that muddy both results. Think explicitly about which experiments can co-exist and which cannot.
 2. **The HEART framework is a useful structure for defining non-revenue success metrics.** For user engagement experiments (e.g., testing onboarding flows or notification copy), map metrics to Happiness/Engagement before picking a single OEC.
 3. **"41 shades of blue" is a useful story when stakeholders insist a test is "too small to matter."** Small, iterative improvements compound. Document this argument.
 4. **Read the 2010 KDD paper before building or evaluating any experiment platform.** It answers the "can we run two tests at once?" question definitively.

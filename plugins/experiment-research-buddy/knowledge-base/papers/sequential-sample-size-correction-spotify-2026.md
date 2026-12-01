@@ -23,10 +23,10 @@ Sequential testing (always-valid inference) is increasingly the default for team
 - **No simulation required**: prior approaches to sizing sequential tests require Monte Carlo simulation that is expensive to run at scale across many metrics. This formula runs instantly.
 
 ## Takeaways for Practice
-1. **If Ibotta uses sequential testing, resize your experiments with this formula.** The standard approach in most platforms (including many commercial tools) uses the overly conservative last-point heuristic. Applying k* could meaningfully reduce the traffic you need to commit to each experiment.
+1. **If your team uses sequential testing, resize your experiments with this formula.** The standard approach in most platforms (including many commercial tools) uses the overly conservative last-point heuristic. Applying k* could meaningfully reduce the traffic you need to commit to each experiment.
 2. **The burn-in fraction t₀ is a tunable parameter.** Setting a larger burn-in (more fixed-sample-like) is more conservative but requires less correction. Setting a smaller burn-in (more aggressive sequential) requires a larger correction but allows earlier stopping. Tune to your team's typical peeking behavior.
 3. **Ask your experimentation platform vendor which sizing formula they use.** If the answer is "we inflate by X%" with no first-principles justification, this paper gives you the language to ask for better. Confidence (Spotify's platform), based on this work, likely already implements it.
-4. **For offer-level experiments at Ibotta**: if you're running sequential tests on CPG offer redemption, the 9.5% sample saving means fewer users need to be exposed to an unproven offer variant — directly reducing the cost of experimentation on smaller brands with limited traffic.
+4. **For offer-level experiments**: if you're running sequential tests on CPG offer redemption, the 9.5% sample saving means fewer users need to be exposed to an unproven offer variant — directly reducing the cost of experimentation on smaller brands with limited traffic.
 5. **The bivariate normal CDF is easy to compute.** Any statistician can implement this in Python in ~20 lines using `scipy.stats`. This doesn't require new tooling — just a more principled sample size calculation.
 
 ## Action Items / Things to Read

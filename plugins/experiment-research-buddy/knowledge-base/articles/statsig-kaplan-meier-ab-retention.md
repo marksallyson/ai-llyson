@@ -54,7 +54,7 @@ Don't evaluate retention experiments using a single percentage at a fixed time w
 
 ## Takeaways for Practice
 
-1. **Retention experiments at Ibotta should use Kaplan-Meier, not just X-day retention snapshots.** Any test where the primary metric is retention (user activation, Walmart linking, rebuild rate) is a candidate. The censored data problem is real whenever users enroll throughout the test window — which is always.
+1. **Retention experiments should use Kaplan-Meier, not just X-day retention snapshots.** Any test where the primary metric is retention (user activation, retailer account linking, repeat engagement) is a candidate. The censored data problem is real whenever users enroll throughout the test window — which is always.
 
 2. **The log-rank test is the right companion statistic.** Don't just eyeball the curves — use the log-rank test to get a p-value on whether the curves differ across the full observation window.
 
@@ -62,7 +62,7 @@ Don't evaluate retention experiments using a single percentage at a fixed time w
 
 4. **Early retention signal is not sufficient for ship/no-ship decisions.** If a test shows a positive 7-day retention lift, extend analysis to 30-day before shipping — especially for features that change a habit-forming surface (onboarding, home screen, recurring offers).
 
-5. **This is the correct method for Walmart linking retention experiments.** The two concurrent linking tests (new users vs. expiring-linked users) both have retention-flavored outcomes. Kaplan-Meier is the right analysis framework for both.
+5. **This is the correct method for account-linking retention experiments.** Tests on account linking (for example, new users vs. users whose link is about to expire) have retention-flavored outcomes. Kaplan-Meier is the right analysis framework for them.
 
 6. **Implementation is available in standard tools.** Python (`lifelines` library), R (`survival` package), and Statsig's platform all support Kaplan-Meier natively. The `lifelines` library in Python is the easiest entry point.
 

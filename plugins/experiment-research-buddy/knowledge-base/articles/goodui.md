@@ -43,7 +43,7 @@ It is **not** a substitute for reading the actual methodology from the companies
 
 ## Takeaways for Practice
 1. **Use GoodUI for hypothesis generation, not hypothesis validation.** If you're about to propose an offer card redesign to a PM, GoodUI can show you what Booking.com and Amazon have tried on similar surfaces — but don't cite it as evidence that something works.
-2. **The checkout and pricing sections are most relevant to Ibotta.** Offer display, pricing anchoring, and call-to-action copy patterns map reasonably well to offer surfaces.
+2. **The checkout and pricing sections are most relevant to your platform.** Offer display, pricing anchoring, and call-to-action copy patterns map reasonably well to offer surfaces.
 3. **Cross-reference GoodUI patterns with proper sources before running.** If GoodUI shows "simpler layouts win," check whether Netflix or Booking.com has a blog post with the actual stats. Run the test yourself rather than assuming the pattern holds.
 4. **The REJECTED category is underrated.** Most pattern libraries only show winners. GoodUI's REJECTED entries are a useful reminder that intuitive-seeming changes often don't move the needle.
 5. **Don't cite GoodUI in a readout.** It has no statistical credibility that would hold up to scrutiny from a data-savvy PM or fellow DS. Use it privately for idea generation, then run your own test.

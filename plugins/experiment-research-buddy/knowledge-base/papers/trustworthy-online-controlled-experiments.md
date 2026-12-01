@@ -17,7 +17,7 @@ This is the single most authoritative reference in the field. Any question about
 ## Key Contributions
 - Formalizes the OEC (Overall Evaluation Criterion) and how to design one that is sensitive, causal, and not gameable
 - Comprehensive treatment of SRM (Sample Ratio Mismatch) as a critical validity check
-- Chapter on two-sided markets and marketplace interference — directly applicable to Ibotta
+- Chapter on two-sided markets and marketplace interference — directly applicable to your platform
 - "Surprising A/B Test Results" chapter: empirical evidence that expert intuition is wrong in ~30% of tested cases
 - CUPED explanation and worked examples
 - Novelty and primacy effect detection and correction
@@ -27,7 +27,7 @@ This is the single most authoritative reference in the field. Any question about
 1. **Read Chapter 3 (OEC design) before every new experiment program.** The OEC framework is the most important strategic decision in any experiment.
 2. **Chapter 5 (sample size and power)** has the clearest practical treatment of power analysis for practitioners — reference it when stakeholders push back on experiment duration.
 3. **Chapter 7 (pitfalls)** is the most immediately useful chapter — it's a checklist of 30+ ways experiments go wrong. Walk through it before launch.
-4. **Chapter 19 (two-sided markets)** is directly applicable to Ibotta's brand/consumer marketplace structure. Required reading for offer experiment design.
+4. **Chapter 19 (two-sided markets)** is directly applicable to your platform's brand/consumer marketplace structure. Required reading for offer experiment design.
 5. **Buy it.** It's $40 and worth 10x that in avoided mistakes.
 
 ## Action Items / Things to Read

@@ -25,10 +25,10 @@ GrowthBook 5.2 brings two previously enterprise-only or academic-only capabiliti
 - **UX overhaul**: experiment review flow redesigned to reduce time from "result ready" to "launch or kill decision"
 
 ## Takeaways for Practice
-1. **If Ibotta ranks offers in a feed, interleaving is the right tool for evaluating ranking algorithm changes — not a standard A/B test.** A standard A/B test on a ranking change requires a large sample to detect a meaningful effect because the variance comes from inter-user differences. Interleaving detects within-session preference, cutting required sample dramatically. GrowthBook 5.2 makes this accessible without building it from scratch.
+1. **If your team ranks offers in a feed, interleaving is the right tool for evaluating ranking algorithm changes — not a standard A/B test.** A standard A/B test on a ranking change requires a large sample to detect a meaningful effect because the variance comes from inter-user differences. Interleaving detects within-session preference, cutting required sample dramatically. GrowthBook 5.2 makes this accessible without building it from scratch.
 2. **The HITL concept is worth adopting as a design principle even if not using GrowthBook.** For any agentic workflow that touches live experiments — Claude reading dashboards and recommending next steps — define explicitly which actions require a human sign-off (rollout changes, kills, launches) vs. which can be automated (fetching results, flagging outliers, drafting write-ups).
-3. **GrowthBook's open-source nature makes 5.2 a low-friction upgrade** compared to vendor platform evaluations. If Ibotta runs experiments on Databricks with bespoke analysis notebooks, GrowthBook can sit on top as the assignment + metric layer without displacing the warehouse.
-4. **Watch the interleaving + HITL combination closely.** An agent that can run interleaving comparisons and report back to a human for the launch decision is a plausible near-term agentic workflow for ranking experiments at Ibotta.
+3. **GrowthBook's open-source nature makes 5.2 a low-friction upgrade** compared to vendor platform evaluations. If your team runs experiments on Databricks with bespoke analysis notebooks, GrowthBook can sit on top as the assignment + metric layer without displacing the warehouse.
+4. **Watch the interleaving + HITL combination closely.** An agent that can run interleaving comparisons and report back to a human for the launch decision is a plausible near-term agentic workflow for ranking experiments.
 
 ## Action Items / Things to Read
 - GrowthBook 5.2 release blog: https://www.growthbook.io/blog/growthbook-version-5-2

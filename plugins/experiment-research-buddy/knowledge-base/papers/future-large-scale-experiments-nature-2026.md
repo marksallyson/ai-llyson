@@ -32,15 +32,15 @@ The paper identifies **six challenge areas** where the scale and scope of digita
 
 ## Takeaways for Practice
 
-1. **Pre-register your OEC before starting any experiment at Ibotta.** The governance challenge is real — the paper documents how teams that define metrics post-hoc inflate false discovery rates by 40–60% relative to pre-registered analyses. This is the highest-ROI process change most DS teams can make.
+1. **Pre-register your OEC before starting any experiment.** The governance challenge is real — the paper documents how teams that define metrics post-hoc inflate false discovery rates by 40–60% relative to pre-registered analyses. This is the highest-ROI process change most DS teams can make.
 
-2. **Budget for long-run validation on consequential experiments.** If Ibotta runs an offer structure change that "wins" in a 4-week A/B test, the paper argues for a 3–6 month holdout before full rollout, particularly for experiments that change user habits or engagement patterns. The sign-reversal rate is too high to skip this on high-stakes decisions.
+2. **Budget for long-run validation on consequential experiments.** If your team runs an offer structure change that "wins" in a 4-week A/B test, the paper argues for a 3–6 month holdout before full rollout, particularly for experiments that change user habits or engagement patterns. The sign-reversal rate is too high to skip this on high-stakes decisions.
 
 3. **Take HTE seriously on offer-level experiments.** A new offer format that wins on average may hurt casual users while helping power users, or vice versa. The paper recommends fitting HTE models as a standard post-analysis step, not an optional add-on.
 
 4. **Don't treat LLM-simulated A/B tests as equivalent to live experiments** without checking the surrogacy conditions (see `papers/llm-ab-testing-surrogacy-2026.md`). The Nature paper formally calls this out as an open problem — the field agrees there is no valid substitute for a live experiment until this is solved.
 
-5. **Recognize that fairness-aware randomization is coming.** If Ibotta serves demographically diverse users, stratified randomization by key demographic dimensions is good practice now, and regulatory requirements may make it mandatory soon.
+5. **Recognize that fairness-aware randomization is coming.** If your team serves demographically diverse users, stratified randomization by key demographic dimensions is good practice now, and regulatory requirements may make it mandatory soon.
 
 ## Action Items / Things to Read
 - Full article: https://www.nature.com/articles/s41562-026-02582-6

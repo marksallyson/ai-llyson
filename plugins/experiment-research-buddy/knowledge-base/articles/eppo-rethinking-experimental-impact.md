@@ -41,9 +41,9 @@ Teams don't run experiments randomly — they test things they believe will work
 
 1. **Never present a naively summed impact number to leadership.** "10 experiments × +1% = +10% better product" is almost certainly wrong. If you need to report aggregate impact, apply a discount factor or use a global holdout estimate.
 
-2. **Bayesian shrinkage is implementable now without new infrastructure.** If Ibotta has a history of experiment effect sizes, you can fit an empirical prior and shrink current estimates toward it. This is the same principle as the Microsoft Bing Bayesian A/B paper already in the KB.
+2. **Bayesian shrinkage is implementable now without new infrastructure.** If your team has a history of experiment effect sizes, you can fit an empirical prior and shrink current estimates toward it. This is the same principle as the Microsoft Bing Bayesian A/B paper already in the KB.
 
-3. **Novelty decay is particularly relevant for UI changes.** Onboarding and home screen experiments at Ibotta are exactly the context where novelty-inflated estimates are most dangerous. A 2-week test on a UI change almost always captures novelty.
+3. **Novelty decay is particularly relevant for UI changes.** Onboarding and home screen experiments are exactly the context where novelty-inflated estimates are most dangerous. A 2-week test on a UI change almost always captures novelty.
 
 4. **The winner's curse is worst when tests are borderline significant.** A result at p = 0.048 is more likely to be overstated than p = 0.001. Flag borderline results explicitly in readouts.
 

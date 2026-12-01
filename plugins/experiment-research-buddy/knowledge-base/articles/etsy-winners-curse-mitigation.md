@@ -66,9 +66,9 @@ When a treatment effect is genuinely large (right tail of the distribution), the
 
 2. **The correction is most important for borderline winners.** A p = 0.048 result needs a meaningful discount. A p = 0.001 result probably doesn't. Flag borderline results explicitly in readouts and apply skepticism to their lift estimates.
 
-3. **Underpowered CPG tests at Ibotta are especially exposed.** Small N + high variance = low precision = large winner's curse bias. The reported lifts from underpowered tests are the least trustworthy. This is a concrete reason to invest in CUPED and larger sample sizes.
+3. **Underpowered CPG tests on your platform are especially exposed.** Small N + high variance = low precision = large winner's curse bias. The reported lifts from underpowered tests are the least trustworthy. This is a concrete reason to invest in CUPED and larger sample sizes.
 
-4. **You can implement a simplified version now.** If Ibotta has a corpus of historical experiment effect sizes (even from past-experiments.md), you can fit an empirical prior and compute shrinkage factors. The Deng et al. (2021) paper (Microsoft) in the KB is the formal framework Etsy implemented.
+4. **You can implement a simplified version now.** If your team has a corpus of historical experiment effect sizes (even from past-experiments.md), you can fit an empirical prior and compute shrinkage factors. The Deng et al. (2021) paper (Microsoft) in the KB is the formal framework Etsy implemented.
 
 5. **Use this to set honest expectations with stakeholders.** If a test showed +3% lift but the discounted estimate is +1.8%, report +1.8%. "Discounted for selection bias, our best estimate of the true effect is..." is a defensible and sophisticated framing.
 

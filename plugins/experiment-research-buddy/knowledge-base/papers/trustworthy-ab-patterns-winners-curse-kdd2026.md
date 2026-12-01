@@ -34,11 +34,11 @@ The Trustworthy A/B Patterns project is a community initiative organized by Koha
 
 2. **"Best practices" copied from conference talks are not validated evidence.** The rounded buttons finding is emblematic: a pattern widely circulated in conversion optimization communities showed zero effect at scale. Do not spend experiment capacity replicating industry folklore — test your actual hypotheses.
 
-3. **For Ibotta's offer-level tests, where sample sizes are often limited by category or brand**, the exaggeration factor is directly relevant. Significant results from small-traffic experiments (a new CPG brand, a low-penetration category) should be treated as directional signals, not reliable effect size estimates. Use those estimates conservatively when projecting revenue impact.
+3. **For your platform's offer-level tests, where sample sizes are often limited by category or brand**, the exaggeration factor is directly relevant. Significant results from small-traffic experiments (a new CPG brand, a low-penetration category) should be treated as directional signals, not reliable effect size estimates. Use those estimates conservatively when projecting revenue impact.
 
 4. **Pre-register your MDE before running.** The exaggeration factor inflates with any underpowering. If you set your MDE after seeing the data ("oh, it turned out we were powered for 0.8% lift"), the exaggeration factor applies.
 
-5. **Recommend the Trustworthy A/B Patterns project to Ibotta's brand partners.** For CPG brands asking "does this creative work?", pointing to the project and its standards sets an honest baseline for what "proven" should mean.
+5. **Recommend the Trustworthy A/B Patterns project to your platform's brand partners.** For CPG brands asking "does this creative work?", pointing to the project and its standards sets an honest baseline for what "proven" should mean.
 
 ## Action Items / Things to Read
 

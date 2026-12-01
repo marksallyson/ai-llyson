@@ -18,7 +18,7 @@ This is the operational companion to the Microsoft/Statsig interaction detection
 ## The Four Levers
 
 **1. Run concurrently (don't serialize)**
-The isolation tax is real: if you require mutual exclusion between every test, each test waits for the last one to finish. At Ibotta's scale, that could mean a 6-test queue runs sequentially over 12–24 weeks instead of 3–4 weeks. Microsoft's empirical finding (1 in 50,000 interaction rate) is the justification. Run in parallel; detect interactions post-hoc.
+The isolation tax is real: if you require mutual exclusion between every test, each test waits for the last one to finish. At your platform's scale, that could mean a 6-test queue runs sequentially over 12–24 weeks instead of 3–4 weeks. Microsoft's empirical finding (1 in 50,000 interaction rate) is the justification. Run in parallel; detect interactions post-hoc.
 
 **2. Proxy metrics**
 Primary KPIs (revenue, retention) are slow to move and high-variance. Proxy metrics — short-term behavioral signals correlated with the primary KPI — can increase effective sample size by 10x. The key requirement: validate that the proxy actually predicts the primary outcome before using it as a decision metric. Without that validation, you're optimizing for the wrong thing.
@@ -43,9 +43,9 @@ Continuously shift traffic toward better-performing arms. Appropriate when regre
 
 1. **The overlap + detection approach is faster AND safer than isolation.** Don't frame the choice as "rigorous but slow" vs. "fast but risky." Concurrent + detection is the rigorous answer.
 
-2. **Proxy metrics are high-leverage but require validation work upfront.** At Ibotta, validating that short-term engagement predicts long-run redemption behavior is exactly this work. Worth doing once; pays dividends on every subsequent test.
+2. **Proxy metrics are high-leverage but require validation work upfront.** At your platform, validating that short-term engagement predicts long-run redemption behavior is exactly this work. Worth doing once; pays dividends on every subsequent test.
 
-3. **CUPED is the most universally applicable speed lever.** No eligibility constraints, no architectural requirements — just use pre-experiment behavior as a covariate. Ibotta has the `ds_util` CUPED implementation already. The barrier is habit, not tooling.
+3. **CUPED is the most universally applicable speed lever.** No eligibility constraints, no architectural requirements — just use pre-experiment behavior as a covariate. Many teams already have an in-house CUPED helper. The barrier is habit, not tooling.
 
 4. **Use this article as the business case for implementing CUPED consistently.** The 40% variance reduction framing translates directly: "we can run tests 40% faster, or detect effects 40% smaller, at no additional cost."
 

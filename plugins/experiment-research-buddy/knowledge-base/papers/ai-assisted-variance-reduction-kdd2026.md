@@ -25,9 +25,9 @@ The author list is exceptional: Arbour (Adobe Research), Ben-Michael (CMU), Fell
 - **KDD 2026 (camera ready)**: top-tier data mining conference with strong practitioner review standard
 
 ## Takeaways for Practice
-1. **Add an AI-predicted outcome score to your CUPED pipeline and see what happens.** For Ibotta offer experiments, train a simple model on pre-experiment data predicting redemption probability, then add the model's prediction as an additional CUPED covariate. The "do no harm" guarantee means you can't make things worse, only better.
+1. **Add an AI-predicted outcome score to your CUPED pipeline and see what happens.** For offer experiments, train a simple model on pre-experiment data predicting redemption probability, then add the model's prediction as an additional CUPED covariate. The "do no harm" guarantee means you can't make things worse, only better.
 2. **LLM embeddings of offer copy or product descriptions are now valid covariates.** If offer creative quality predicts redemption, you can generate an LLM relevance or quality score for each unit's pre-experiment offer history and include it as a covariate — no additional statistical risk.
-3. **For text-heavy experiments (e.g., A/B testing Ibotta offer copy or brand messaging), the efficiency gains are larger.** The paper explicitly notes that unstructured data (text) is where AI predictions contribute the most variance reduction, because linear CUPED can't capture it.
+3. **For text-heavy experiments (e.g., A/B testing offer copy or brand messaging), the efficiency gains are larger.** The paper explicitly notes that unstructured data (text) is where AI predictions contribute the most variance reduction, because linear CUPED can't capture it.
 4. **This simplifies the CUPAC vs. CUPED decision.** CUPAC (DoorDash's approach) requires building and validating an ML pipeline before each experiment. The AI-assisted approach lets you use any available prediction without a dedicated pipeline — lower overhead, similar benefit.
 5. **The "do no harm" guarantee changes the adoption calculus.** Teams that hesitated to adopt ML-based variance reduction because they weren't confident in their model quality can now adopt it freely — bad models are harmless, good models provide gains.
 

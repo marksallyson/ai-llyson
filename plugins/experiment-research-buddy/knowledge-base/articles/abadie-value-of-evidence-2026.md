@@ -23,10 +23,10 @@ Most experimentation teams evaluate experiments with a binary question: "did it 
 - **ROI of precision investment**: higher statistical power yields more value from EBDM, but with diminishing returns; the framework can quantify the expected benefit of extending a running experiment vs. stopping early
 
 ## Takeaways for Practice
-1. **Audit Ibotta's current ship/no-ship decision rule.** If experiments are decided purely by p < 0.05, estimate the cost: pull all past experiments, compute what decisions an empirical Bayes rule would have made differently, and measure the implied missed lift. Even a rough estimate will be eye-opening for leadership.
+1. **Audit your current ship/no-ship decision rule.** If experiments are decided purely by p < 0.05, estimate the cost: pull all past experiments, compute what decisions an empirical Bayes rule would have made differently, and measure the implied missed lift. Even a rough estimate will be eye-opening for leadership.
 2. **Build a prior over historical effect sizes by metric category.** For "offer redemption rate" experiments, fit a distribution over all past lift estimates. This prior is the ingredient for an empirical Bayes decision rule — even a simple normal prior with estimated mean and variance beats significance thresholds in the Upworthy setting.
 3. **For offer portfolio decisions (e.g., which of 10 tested offer structures to run this quarter), rank by expected lift rather than filtering by significance.** The paper's results directly support ranking-based allocation as superior to binary screening when you're choosing among many variants.
-4. **Low-traffic offer-level experiments at Ibotta are exactly the setting where significance screening fails hardest.** Small sample sizes → noisy estimates → significance filters discard real effects and occasionally approve noise. Empirical Bayes shrinkage is the right tool for sparse traffic settings.
+4. **Low-traffic offer-level experiments are exactly the setting where significance screening fails hardest.** Small sample sizes → noisy estimates → significance filters discard real effects and occasionally approve noise. Empirical Bayes shrinkage is the right tool for sparse traffic settings.
 5. **More precision (CUPED, longer experiments) increases the value of whatever decision rule you use.** The paper quantifies this: reducing experiment noise raises the ceiling for any evidence-based process. This is the mathematical case for investing in variance reduction.
 
 ## Action Items / Things to Read

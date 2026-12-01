@@ -12,7 +12,7 @@ added: 2026-06-04
 Evan Miller is an independent writer and software developer who wrote "How Not To Run an A/B Test" (2010) — the canonical post on the peeking problem — and built the most widely used A/B test sample size calculator at evanmiller.org. His writing is short, precise, and aimed at practitioners who need to understand the statistics without a PhD.
 
 ## Why They Matter
-"How Not To Run an A/B Test" is assigned reading for anyone who has ever stopped an experiment early because it "looked good." The post explains, with a concrete simulation, why peeking at a running experiment and stopping when p < 0.05 inflates the false positive rate to 25%+ even with a nominal 5% threshold. If you send this to one person at Ibotta before the next experiment ends early, it's worth more than any statistics course.
+"How Not To Run an A/B Test" is assigned reading for anyone who has ever stopped an experiment early because it "looked good." The post explains, with a concrete simulation, why peeking at a running experiment and stopping when p < 0.05 inflates the false positive rate to 25%+ even with a nominal 5% threshold. If you send this to one person on your platform before the next experiment ends early, it's worth more than any statistics course.
 
 ## Key Contributions
 - **"How Not To Run an A/B Test"** (evanmiller.org, 2010): canonical post on the peeking problem; showed empirically that stopping an experiment when it "looks significant" gives a 25%+ false positive rate regardless of nominal alpha

@@ -23,10 +23,10 @@ Running every candidate feature as a full A/B test is expensive. Teams with cons
 
 ## Takeaways for Practice
 1. **Use S-RCTs to prioritize, not replace, real experiments.** A simulated sign agreement rate of 70% means 30% of the time the model points in the wrong direction. Don't kill an experiment because the simulation says "no effect" — use it to deprioritize weak candidates, not to approve launches.
-2. **Calibrate simulation magnitudes before trusting them.** The systematic magnitude overshoot is predictable: apply a post-hoc correction factor derived from a held-out historical calibration set. If Ibotta runs dozens of similar offer types, historical A/B results can be used to calibrate the simulation for offer-level tests.
+2. **Calibrate simulation magnitudes before trusting them.** The systematic magnitude overshoot is predictable: apply a post-hoc correction factor derived from a held-out historical calibration set. If your team runs dozens of similar offer types, historical A/B results can be used to calibrate the simulation for offer-level tests.
 3. **The subsampling error term is free to reduce.** Running more simulation draws from the AI agent costs only compute — not traffic. If you have uncertainty about a prediction, increase draws before concluding the simulation is uninformative.
 4. **This is the right moment to experiment with S-RCTs.** The framework is new enough that teams who invest in calibration now will have a proprietary advantage in 12 months — especially for fast-cycle testing (promotions, copy, offer structure) where real experiments are traffic-constrained.
-5. **For Ibotta offer tests**: AI simulation of offer redemption behavior is plausible — LLMs trained on consumer behavior patterns could serve as behavioral proxies. The magnitude calibration problem is the key unsolved piece; solve it on historical data before deploying.
+5. **For offer tests**: AI simulation of offer redemption behavior is plausible — LLMs trained on consumer behavior patterns could serve as behavioral proxies. The magnitude calibration problem is the key unsolved piece; solve it on historical data before deploying.
 
 ## Action Items / Things to Read
 - arXiv:2608.02345 — full paper: https://arxiv.org/abs/2608.02345

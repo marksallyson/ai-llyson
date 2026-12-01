@@ -27,7 +27,7 @@ Time-dependent treatment effects — novelty effects (a spike that fades as user
 1. **Add a trend test to every A/B test post-analysis.** Fit a linear model to per-day treatment effects and test whether the slope differs from zero. If your stats library supports jackknife resampling, use it; otherwise, robust standard errors clustered by day are a reasonable approximation. This is a cheap diagnostic that catches novelty and primacy artifacts before launch.
 2. **A significant average effect with a negative slope is a red flag.** If treatment wins overall but the per-day effect is monotonically declining, the feature may be a novelty — commit to a longer experiment or a holdout before shipping.
 3. **Don't use per-day plots as the only novelty diagnostic.** Visual inspection is unreliable when daily effects are noisy. The regression + jackknife gives you a proper p-value and confidence interval for the trend slope.
-4. **Ibotta offer experiments with streak mechanics or new reward categories are prime candidates for novelty effects.** A new cashback category or a higher-value introductory offer will produce a usage spike; the regression slope tells you whether the spike is real engagement or habituation burn-off.
+4. **Offer experiments with streak mechanics or new reward categories are prime candidates for novelty effects.** A new cashback category or a higher-value introductory offer will produce a usage spike; the regression slope tells you whether the spike is real engagement or habituation burn-off.
 5. **Use experiment duration strategically.** The power analysis in the paper shows that trend detection improves more from adding days at the beginning and end of the experiment (where the slope is most visible) than from adding weeks in the middle. Plan longer experiments for features where novelty effects are plausible.
 
 ## Action Items / Things to Read
@@ -35,7 +35,7 @@ Time-dependent treatment effects — novelty effects (a spike that fades as user
 - HTML version: https://arxiv.org/html/2609.01973
 - Companion reading: "Novelty and Primacy: A Long-Term Estimator for Online Experiments" (Hohnhold et al., 2015) — the foundational paper this builds on
 - Statsig's article on running faster tests (Part 2: Modifying Metrics) — proxy metrics as novelty-resistant alternatives
-- `evaluating-long-term-industry-workshop-2026.md` — cross-industry finding that novelty effects concentrate in pricing and content quality experiments (Ibotta relevant)
+- `evaluating-long-term-industry-workshop-2026.md` — cross-industry finding that novelty effects concentrate in pricing and content quality experiments (relevant to promotions platforms)
 
 ## Tags
 novelty-effects, time-adaptive, metric-design, causal-inference, jackknife, linear-regression, online-experiments, google, variance-reduction, long-term-effects

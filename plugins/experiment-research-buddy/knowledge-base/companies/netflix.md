@@ -12,7 +12,7 @@ added: 2026-06-04
 Netflix's XP (eXperimentation Platform) handles experiments across recommendations, UI, content selection, and streaming quality. Their technical blog and papers are some of the most rigorous public outputs on causal inference at scale, with particular depth on variance reduction and long-term effect measurement.
 
 ## Why They Matter
-Netflix's core problem — measuring whether a content recommendation change actually causes long-term retention — maps directly to Ibotta's challenge of measuring whether an offer experience change causes long-term redemption behavior. Their work on surrogate metrics (using short-term signals to predict long-term outcomes) and modular inference models (separating the statistical model from the experiment design) is directly actionable for any DS measuring delayed conversions.
+Netflix's core problem — measuring whether a content recommendation change actually causes long-term retention — maps directly to your platform's challenge of measuring whether an offer experience change causes long-term redemption behavior. Their work on surrogate metrics (using short-term signals to predict long-term outcomes) and modular inference models (separating the statistical model from the experiment design) is directly actionable for any DS measuring delayed conversions.
 
 ## Key Contributions
 - **XP platform**: supports simultaneous experiments with automated holdout management, exposure logging, and metric computation
@@ -24,9 +24,9 @@ Netflix's core problem — measuring whether a content recommendation change act
 
 ## Takeaways for Practice
 1. **Implement GLM-based CUPED for binary outcomes like redemption.** Standard CUPED assumes a continuous outcome. Netflix's extension to GLMs is directly applicable when your primary metric is "did the user redeem?" rather than revenue. The variance reduction gains are often larger for binary outcomes.
-2. **Identify a surrogate metric for long-term retention.** If Ibotta needs to measure 90-day retention from a 2-week experiment, identify a 2-week behavioral signal (e.g., second redemption, category diversification) that predicts 90-day retention. Netflix's surrogate metric work tells you how to validate that proxy.
+2. **Identify a surrogate metric for long-term retention.** If your team needs to measure 90-day retention from a 2-week experiment, identify a 2-week behavioral signal (e.g., second redemption, category diversification) that predicts 90-day retention. Netflix's surrogate metric work tells you how to validate that proxy.
 3. **Separate assignment logs from analysis.** Log who was assigned, who was exposed, and who converted as three separate events. This gives you flexibility to run multiple estimators later without re-running the experiment.
-4. **Consider a permanent holdout cell for platform-level changes.** For significant Ibotta platform changes (app redesigns, algorithm changes), a never-treated holdout of 1-2% of users gives you a long-run counterfactual that individual feature tests can't provide.
+4. **Consider a permanent holdout cell for platform-level changes.** For significant platform changes (app redesigns, algorithm changes), a never-treated holdout of 1-2% of users gives you a long-run counterfactual that individual feature tests can't provide.
 5. **The Netflix tech blog is worth following for statistical methodology.** Their posts are written by PhDs explaining real production problems — not vendor marketing.
 
 ## Action Items / Things to Read
@@ -49,7 +49,7 @@ binary-outcomes, causal-inference, glm, holdout, long-term-effects, personalizat
 
 **Why it's novel:** The "human-augmenting" framing is deliberate: rather than a black-box agent that produces a causal estimate, oci-agent publishes transparent artifacts at each step — plans, covariate balance plots, specification files, runnable notebooks — so humans can inspect, re-execute, and override. Netflix evaluated the agent on the 2016 Atlantic Causal Inference Conference (ACIC) competition datasets and showed it systematically outperforms one-shot LLM iterations under numerous data-generating processes while matching hand-tuned benchmark analyses. The agent is built on top of Netflix's pre-existing OCI toolkit, so it's designed for practitioners already familiar with propensity score methods and doubly-robust estimators.
 
-**Ibotta relevance:** Observational causal inference is exactly what Ibotta needs when an A/B test is infeasible — measuring the incremental lift of an offer type on a brand's customer segment where randomization isn't possible. The oci-agent pattern (structured templates, covariate balance checks, sensitivity analysis as a checklist, not an afterthought) is directly adoptable as a workflow standard for Ibotta's quasi-experimental analyses in Databricks.
+**Relevance for a promotions/cashback platform:** Observational causal inference is exactly what your platform needs when an A/B test is infeasible — measuring the incremental lift of an offer type on a brand's customer segment where randomization isn't possible. The oci-agent pattern (structured templates, covariate balance checks, sensitivity analysis as a checklist, not an afterthought) is directly adoptable as a workflow standard for your platform's quasi-experimental analyses in Databricks.
 
 **Tags added:** agentic-ai, observational-causal-inference, open-source, oci, propensity-score
 
@@ -69,7 +69,7 @@ binary-outcomes, causal-inference, glm, holdout, long-term-effects, personalizat
 
 **Why it matters:** Most teams treat HTE analysis as an afterthought — something to do after the top-line result is significant. Netflix's framing is different: HTE analysis is *designed into* the experiment workflow, with pre-specified subgroup hypotheses, FDR control, and explicit links to downstream personalization policy. The key practical contribution is showing that policy learning from experiments is operationally achievable at scale, not just theoretically possible.
 
-**Ibotta relevance:** Three direct applications: (1) **Offer targeting** — detect which user segments respond most strongly to specific offer types (BOGO vs. percentage-off, grocery vs. electronics, high-engagement vs. reactivation users); (2) **Discovery guardrails** — when rolling out platform changes, check whether neutral average effects are masking negative effects on high-value users (brand partners notice); (3) **Graduated rollout** — use HTE estimates from a pilot experiment to design a targeted launch policy rather than a uniform rollout.
+**Relevance for a promotions/cashback platform:** Three direct applications: (1) **Offer targeting** — detect which user segments respond most strongly to specific offer types (BOGO vs. percentage-off, grocery vs. electronics, high-engagement vs. reactivation users); (2) **Discovery guardrails** — when rolling out platform changes, check whether neutral average effects are masking negative effects on high-value users (brand partners notice); (3) **Graduated rollout** — use HTE estimates from a pilot experiment to design a targeted launch policy rather than a uniform rollout.
 
 **Tags added:** heterogeneous-treatment-effects, hte, personalization, targeting, false-discovery-rate, policy-learning, subgroup-analysis
 
@@ -84,7 +84,7 @@ binary-outcomes, causal-inference, glm, holdout, long-term-effects, personalizat
 
 **Why it matters:** This is the closest thing the field has to an industry-wide consensus on the long-term effects problem. Netflix's contribution is grounded in their own portfolio of long-run holdout experiments, giving their propositions more empirical weight than most individual company papers.
 
-**Ibotta relevance:** Direct application to Ibotta's offer testing: for standard promotional offer changes, short-term lift is likely to persist (sign reversals are rare). But for cashback percentage changes or reward structure changes, run longer tests — hyper-monetization is explicitly flagged as a domain where short-term/long-term divergence is more common.
+**Relevance for a promotions/cashback platform:** Direct application to your platform's offer testing: for standard promotional offer changes, short-term lift is likely to persist (sign reversals are rare). But for cashback percentage changes or reward structure changes, run longer tests — hyper-monetization is explicitly flagged as a domain where short-term/long-term divergence is more common.
 
 **Full entry:** `papers/evaluating-long-term-industry-workshop-2026.md`
 

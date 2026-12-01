@@ -24,7 +24,7 @@ If you read one team's body of work, it's this one. Kohavi, Deng, Fabijan, and c
 - **Sample Ratio Mismatch (SRM) detection**: formalized checking for assignment imbalance as a data quality signal
 
 ## Takeaways for Practice
-1. **Apply CUPED to every experiment at Ibotta.** Pre-experiment user-level covariates (prior redemption rate, GMV, category spend) are readily available. Plugging them in reduces required sample size — critical when offer-level experiments have small eligible populations.
+1. **Apply CUPED to every experiment.** Pre-experiment user-level covariates (prior redemption rate, GMV, category spend) are readily available. Plugging them in reduces required sample size — critical when offer-level experiments have small eligible populations.
 2. **Define your OEC before the experiment starts, not after.** For promotions experiments, decide whether you're optimizing for redemption rate, incremental revenue, or net margin lift. Post-hoc metric selection is p-hacking.
 3. **Run SRM checks as a standard QA step.** If the treatment and control group sizes diverge from the expected split, the experiment is compromised. Instrument this into your analysis pipeline.
 4. **Read the "Surprising findings" papers before designing any experiment you're confident about.** Microsoft's catalog of counterintuitive results is a useful prior for staying humble about effect size estimates.

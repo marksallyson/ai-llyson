@@ -21,10 +21,10 @@ Peeking is the most common statistical error in A/B testing at companies without
 - Directly motivated the "always-valid p-values" implementations in Booking.com, Optimizely, Statsig, and Eppo
 
 ## Takeaways for Practice
-1. **Never stop a running Ibotta experiment because it "looks significant" in the first week.** The false positive rate from daily peeking over 4 weeks at nominal α=0.05 can exceed 25%.
+1. **Never stop a running experiment because it "looks significant" in the first week.** The false positive rate from daily peeking over 4 weeks at nominal α=0.05 can exceed 25%.
 2. **If early stopping is operationally required** (e.g., the test is obviously harmful), use mSPRT or Holm-Bonferroni alpha spending — document this before the experiment starts.
-3. **The Monday launch rule at Ibotta** (fixed experiment duration, no early stopping) is a direct mitigation of the peeking problem.
-4. **Statsig and Eppo both implement always-valid inference** — if Ibotta ever adopts one of these platforms, this feature is built in.
+3. **A fixed-duration launch rule** (fixed experiment duration, no early stopping) is a direct mitigation of the peeking problem.
+4. **Statsig and Eppo both implement always-valid inference** — if your team ever adopts one of these platforms, this feature is built in.
 5. **The 2022 Operations Research paper** ("Always Valid Inference") is the more rigorous reference if stakeholders want the formal statistical argument.
 
 ## Action Items / Things to Read

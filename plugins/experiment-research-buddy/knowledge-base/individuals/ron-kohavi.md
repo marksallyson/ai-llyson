@@ -12,7 +12,7 @@ added: 2026-06-04
 Ron Kohavi is the most cited practitioner in product experimentation, with 55,000+ Google Scholar citations. He has led experimentation programs at Amazon, Microsoft (as Technical Fellow and CVP of the ExP team), and Airbnb (as VP), and is co-author of *Trustworthy Online Controlled Experiments* (Cambridge University Press, 2020).
 
 ## Why They Matter
-Kohavi's work is foundational — not "foundational" as in "historically interesting" but as in "you will make systematic errors in your experiments if you haven't read it." His 30+ papers catalog the ways well-intentioned experiments go wrong: instrumentation errors, sample ratio mismatches, novelty effects, carryover, misaligned metrics. His book is the single best reference for a DS running product experiments at a company like Ibotta.
+Kohavi's work is foundational — not "foundational" as in "historically interesting" but as in "you will make systematic errors in your experiments if you haven't read it." His 30+ papers catalog the ways well-intentioned experiments go wrong: instrumentation errors, sample ratio mismatches, novelty effects, carryover, misaligned metrics. His book is the single best reference for a DS running product experiments at a company like yours.
 
 ## Key Contributions
 - **Co-authored *Trustworthy Online Controlled Experiments*** (2020): the definitive practitioner textbook; covers experimental design, metric design, pitfalls, organizational maturity, and case studies
@@ -25,9 +25,9 @@ Kohavi's work is foundational — not "foundational" as in "historically interes
 - **Amazon → Microsoft → Airbnb career arc**: demonstrates applicability of principles across e-commerce, software, and marketplace contexts
 
 ## Takeaways for Practice
-- **Read chapters 3 (metrics), 5 (sample size), 7 (pitfalls), and 19 (two-sided markets) of *Trustworthy Online Controlled Experiments* first.** These are directly applicable to Ibotta. Do not read sequentially — prioritize by urgency.
+- **Read chapters 3 (metrics), 5 (sample size), 7 (pitfalls), and 19 (two-sided markets) of *Trustworthy Online Controlled Experiments* first.** These are directly applicable to your platform. Do not read sequentially — prioritize by urgency.
 - **Watch Kohavi's KDD and NeurIPS keynotes on YouTube.** His talks compress years of lessons into 45 minutes and are aimed at practitioners, not academics. Start with "Online Controlled Experiments: Lessons from Running A/B/n Tests for 15 Years" (KDD 2015).
-- **The OEC concept is worth operationalizing at Ibotta today.** Before any experiment launches, document: what is the single number we'll use to make the go/no-go decision? This prevents post-hoc metric selection.
+- **The OEC concept is worth operationalizing on your platform today.** Before any experiment launches, document: what is the single number we'll use to make the go/no-go decision? This prevents post-hoc metric selection.
 - **Kohavi's "Surprising Findings" series is the best argument for mandatory pre-registration.** Read it when you're about to skip a formal experiment because "we know this will work."
 - His email and LinkedIn are public — he responds to practitioners with substantive questions.
 
@@ -54,7 +54,7 @@ book, causal-inference, metric-design, oec, organizational-maturity, platform, s
 
 **Why it matters:** This is the most direct empirical challenge to "UX best practices as validated evidence" in the experimentation literature. It confirms that most popular patterns are built on underpowered, low-credibility evidence, and provides practitioners with a specific mental correction factor based on their experiment's power level.
 
-**Ibotta relevance:** For offer-level experiments with limited traffic (a new CPG brand, a low-penetration category), this is the most relevant finding in this week's literature: if your experiment was underpowered and you got a significant result, discount the observed effect size by ~28% (at 50% power) or ~57% (at 20% power) before projecting revenue impact.
+**Relevance for a promotions/cashback platform:** For offer-level experiments with limited traffic (a new CPG brand, a low-penetration category), this is the most relevant finding in this week's literature: if your experiment was underpowered and you got a significant result, discount the observed effect size by ~28% (at 50% power) or ~57% (at 20% power) before projecting revenue impact.
 
 **Tags added:** winner's-curse, replication, statistical-power, underpowered-tests
 
@@ -71,6 +71,6 @@ book, causal-inference, metric-design, oec, organizational-maturity, platform, s
 
 **Why it matters:** This is Kohavi's most explicit statement that the DS job is evolving from "runs tests" to "credibility auditor." For practitioners, it codifies something many instinctively feel — that more data doesn't automatically mean better decisions — and provides a framework for how to close the gap.
 
-**Ibotta relevance:** The push to combine experimental and observational evidence has direct application to offer-level testing, where some offer types can't be A/B tested (small CPG brands, limited catalog) but observational data is rich. The evaluation-frameworks-before-launch point is directly applicable to any AI-powered offer personalization features.
+**Relevance for a promotions/cashback platform:** The push to combine experimental and observational evidence has direct application to offer-level testing, where some offer types can't be A/B tested (small CPG brands, limited catalog) but observational data is rich. The evaluation-frameworks-before-launch point is directly applicable to any AI-powered offer personalization features.
 
 **Tags added:** industry-consensus, agentic-ai, generalization, scientific-methodology

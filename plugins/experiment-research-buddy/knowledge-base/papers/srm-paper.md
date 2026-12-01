@@ -22,9 +22,9 @@ SRM is the validity check that is most commonly skipped and most damaging when m
 - Demonstrated that metric results from SRM experiments can be directionally wrong (not just inflated)
 
 ## Takeaways for Practice
-1. **Run SRM check before ANY analysis at Ibotta.** χ² test on variant counts vs. expected split. If p < 0.01, stop and investigate before touching metric results.
-2. **The most likely SRM cause at Ibotta is LaunchDarkly SDK initialization timing.** If the LD flag evaluates after some users have already hit the tracked event, control and treatment will look unbalanced.
-3. **"Never turn off the LD flag between test end and analysis"** (from the ibotta-ab-process skill) is directly related — turning off the flag before analysis can cause SRM in retrospective counts.
+1. **Run SRM check before ANY analysis on your platform.** χ² test on variant counts vs. expected split. If p < 0.01, stop and investigate before touching metric results.
+2. **A common SRM cause on mobile apps is feature-flag SDK initialization timing.** If the flag evaluates after some users have already hit the tracked event, control and treatment will look unbalanced.
+3. **"Never turn off the LD flag between test end and analysis"** (from the company-ab-process skill) is directly related — turning off the flag before analysis can cause SRM in retrospective counts.
 4. **SRM ≠ balanced counts by platform.** If iOS and Android have different SDK versions with different flag evaluation timing, you can have SRM within each platform even if overall counts look fine.
 5. **A small SRM (99:101 when expecting 100:100) is still an SRM.** The threshold is statistical significance, not a percentage difference.
 

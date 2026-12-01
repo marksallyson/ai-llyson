@@ -12,7 +12,7 @@ added: 2026-06-04
 Chetan Sharma was an early data scientist at Airbnb and is co-founder and CEO of Eppo, a warehouse-native experimentation platform acquired by Datadog in 2025. His Substack is one of the most technically rigorous practitioner publications on experimentation statistics, covering sequential testing, Bayesian methods, and warehouse-native architecture.
 
 ## Why They Matter
-Sharma's background (Airbnb DS → built an experimentation platform) means he's encountered both the practitioner's daily problems and the platform builder's architectural challenges. His Substack posts are the best current writing on sequential testing in production — specifically, always-valid inference methods that let you monitor experiments continuously without p-value inflation. For Ibotta, this matters because stakeholders will check dashboards before experiments end; sequential testing is the statistically correct solution.
+Sharma's background (Airbnb DS → built an experimentation platform) means he's encountered both the practitioner's daily problems and the platform builder's architectural challenges. His Substack posts are the best current writing on sequential testing in production — specifically, always-valid inference methods that let you monitor experiments continuously without p-value inflation. For your platform, this matters because stakeholders will check dashboards before experiments end; sequential testing is the statistically correct solution.
 
 ## Key Contributions
 - **Eppo platform**: warehouse-native experimentation built on your existing data warehouse; supports CUPED, sequential testing, and Bayesian decision rules; acquired by Datadog 2025
@@ -23,7 +23,7 @@ Sharma's background (Airbnb DS → built an experimentation platform) means he's
 
 ## Takeaways for Practice
 - **Read Sharma's Substack post on mSPRT before choosing a sequential testing method.** There are multiple valid approaches (Bayesian, frequentist sequential, always-valid inference) and they have different properties. His post is the clearest practitioner-level comparison.
-- **The warehouse-native argument is directly relevant to Ibotta's data governance requirements.** If Ibotta has brand partner data agreements that restrict data egress, warehouse-native experimentation (Eppo or Statsig) means experiment computation happens inside your Databricks or Snowflake environment. Read Sharma's architecture posts before evaluating any experimentation platform.
+- **The warehouse-native argument is directly relevant to your platform's data governance requirements.** If your team has brand partner data agreements that restrict data egress, warehouse-native experimentation (Eppo or Statsig) means experiment computation happens inside your Databricks or Snowflake environment. Read Sharma's architecture posts before evaluating any experimentation platform.
 - **Sharma's coverage of "what happens when stakeholders peek" is the best framing for making the case for sequential testing internally.** His posts use concrete examples with inflated false positive rates — more persuasive than abstract statistics.
 - **Eppo's open documentation** (even post-Datadog acquisition) includes the statistical methods used, which is useful for evaluating whether the platform's methods match your requirements.
 - Follow him on Substack and LinkedIn for current work.

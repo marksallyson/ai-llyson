@@ -12,7 +12,7 @@ added: 2026-06-08
 DoorDash Engineering (2020-09-09). Documents how DoorDash scaled from ~20 experiments/month to hundreds through four interventions: (1) variance reduction via CUPED/CUPAC, (2) reducing MDE targets, (3) pre-experiment analysis, and (4) organizational ownership changes.
 
 ## Why They Matter
-DoorDash is a two-sided marketplace that faced many of the same constraints Ibotta faces: limited eligible user pools, high metric variance, and organizational friction around experiment ownership. Their scaling playbook is directly adaptable. CUPAC — their ML-based extension of CUPED using predicted outcomes as covariates — is the single highest-leverage technical intervention for teams with rich behavioral data.
+DoorDash is a two-sided marketplace that faced many of the same constraints a promotions platform faces: limited eligible user pools, high metric variance, and organizational friction around experiment ownership. Their scaling playbook is directly adaptable. CUPAC — their ML-based extension of CUPED using predicted outcomes as covariates — is the single highest-leverage technical intervention for teams with rich behavioral data.
 
 ## Key Contributions
 - Documented CUPAC: uses ML model predictions (not just raw prior metrics) as CUPED covariate — captures nonlinear pre-experiment patterns and achieves higher variance reduction than standard CUPED
@@ -21,7 +21,7 @@ DoorDash is a two-sided marketplace that faced many of the same constraints Ibot
 - Organizational: moved experiment ownership from central DS to embedded DS in product teams, dramatically increasing throughput
 
 ## Takeaways for Practice
-1. **CUPAC is the highest-leverage single technical intervention for Ibotta.** If you train an ML model on pre-experiment user behavior to predict experiment outcomes, use those predictions as the CUPED covariate. Typical variance reduction: 40–60% vs. 20–40% for standard CUPED.
+1. **CUPAC is the highest-leverage single technical intervention for your platform.** If you train an ML model on pre-experiment user behavior to predict experiment outcomes, use those predictions as the CUPED covariate. Typical variance reduction: 40–60% vs. 20–40% for standard CUPED.
 2. **Reducing MDE targets has huge compound returns.** If you accept that experiments run 2x longer but detect 2x smaller effects, you can test features that were previously "too small to measure."
 3. **Embed power analysis in the experiment request process.** The most expensive mistake is running an underpowered test for 4 weeks and learning nothing. Build the power check into the design stage, not post-hoc.
 4. **Org structure changes can matter as much as tooling.** If central DS is a bottleneck for experiment setup, consider embedded DS models or self-serve power calculators.

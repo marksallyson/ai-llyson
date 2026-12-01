@@ -12,7 +12,7 @@ added: 2026-06-04
 Ya Xu holds a PhD in Statistics from Stanford and has led experimentation and causal inference at Microsoft, LinkedIn (as Head of Data Science), and Google DeepMind. She is co-author of *Trustworthy Online Controlled Experiments* and produced landmark work on causal inference in social networks — the clearest practitioner treatment of interference in networked settings.
 
 ## Why They Matter
-Xu's work sits at the intersection of rigorous statistics and production scale. Her papers on interference in social networks are the primary reference for any team running experiments where treated users can affect control users through a network (referrals, social features, virality). Her variance reduction work extends CUPED to more complex settings (networks, non-continuous outcomes). For Ibotta, her work is most relevant for referral program experiments, social sharing features, and situations where offer uptake is influenced by peer behavior.
+Xu's work sits at the intersection of rigorous statistics and production scale. Her papers on interference in social networks are the primary reference for any team running experiments where treated users can affect control users through a network (referrals, social features, virality). Her variance reduction work extends CUPED to more complex settings (networks, non-continuous outcomes). For your platform, her work is most relevant for referral program experiments, social sharing features, and situations where offer uptake is influenced by peer behavior.
 
 ## Key Contributions
 - **Co-authored *Trustworthy Online Controlled Experiments*** (2020): contributed LinkedIn's institutional knowledge and network-specific challenges
@@ -24,9 +24,9 @@ Xu's work sits at the intersection of rigorous statistics and production scale. 
 - **Stanford Statistics PhD** and prolific academic-practitioner bridge: her work is rigorous enough to cite academically and practical enough to implement
 
 ## Takeaways for Practice
-- **Read her 2015 KDD paper if Ibotta has any feature with social/network properties.** Even if Ibotta isn't a social network, referral mechanics create a small network. This paper tells you exactly how to design around it.
+- **Read her 2015 KDD paper if your team has any feature with social/network properties.** Even if your platform isn't a social network, referral mechanics create a small network. This paper tells you exactly how to design around it.
 - **Her LinkedIn Engineering Blog posts are more digestible than the academic papers** for initial understanding — read those first, then go to the papers for details.
-- **Xu's variance reduction extensions matter for Ibotta because pre-experiment covariates for social features include network-level variables** (number of referred friends, referral chain depth). Standard CUPED uses individual covariates; her extensions handle network features.
+- **Xu's variance reduction extensions matter for your platform because pre-experiment covariates for social features include network-level variables** (number of referred friends, referral chain depth). Standard CUPED uses individual covariates; her extensions handle network features.
 - **Her career arc (academic PhD → Microsoft → LinkedIn → Google DeepMind) is a useful reference point** for how a DS moves from practitioner to research leader. Her talks describe what skills matter at each stage.
 - Follow her on LinkedIn for current work at Google DeepMind.
 

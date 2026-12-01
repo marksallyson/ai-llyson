@@ -23,8 +23,8 @@ Santiago's contribution is community and practitioner-level knowledge synthesis.
 
 ## Takeaways for Practice
 - **Subscribe to the Experiment Nation newsletter for ongoing community-sourced knowledge.** It's practitioner-to-practitioner, not vendor marketing. You'll hear about failure modes and workarounds that don't make it into academic papers.
-- **"Prove It or Lose It" is worth reading for the stakeholder communication chapters**, not the statistics chapters. If you're trying to build the case for more experimentation investment at Ibotta, Santiago's framing is more persuasive to business stakeholders than Kohavi's statistical arguments.
-- **The practitioner interview series is useful for career benchmarking.** Watching interviews with DS leaders at comparable companies gives you a realistic sense of what "mature experimentation culture" looks like at a company Ibotta's size.
+- **"Prove It or Lose It" is worth reading for the stakeholder communication chapters**, not the statistics chapters. If you're trying to build the case for more experimentation investment on your platform, Santiago's framing is more persuasive to business stakeholders than Kohavi's statistical arguments.
+- **The practitioner interview series is useful for career benchmarking.** Watching interviews with DS leaders at comparable companies gives you a realistic sense of what "mature experimentation culture" looks like at a company of your size.
 - **Experiment Nation Slack is worth joining** for real-time practitioner Q&A. If you have a specific methodological question about a promotions experiment, someone in the community has likely faced the same problem.
 
 ## Action Items / Things to Read

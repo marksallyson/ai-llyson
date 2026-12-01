@@ -23,7 +23,7 @@ This resource is the single most effective argument for experimentation culture.
 ## Takeaways for Practice
 1. **Use this collection when stakeholders push to skip a test.** "We already know this works" is the most common path to shipping features that quietly hurt users.
 2. **The base rate matters for prioritization.** If only ~1/3 of "sure things" pan out, you need to be running more tests, not fewer.
-3. **Applies directly at Ibotta.** Brand teams and PMs often have strong opinions about which offer formats, values, or placements will drive redemption. The empirical record says test it.
+3. **Applies directly on your platform.** Brand teams and PMs often have strong opinions about which offer formats, values, or placements will drive redemption. The empirical record says test it.
 4. **The most surprising results are the most valuable.** A test that finds the expected effect teaches you nothing new. A test that contradicts expert intuition is the highest-ROI experiment you ran.
 
 ## Action Items / Things to Read

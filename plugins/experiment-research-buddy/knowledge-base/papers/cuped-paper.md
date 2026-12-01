@@ -12,7 +12,7 @@ added: 2026-06-08
 Deng, A., Xu, Y., Kohavi, R., & Walker, T. (KDD 2013). Introduced CUPED — Controlled-experiment Using Pre-Experiment Data — a technique that uses pre-experiment covariates to reduce variance in A/B test estimators without introducing bias.
 
 ## Why They Matter
-CUPED is now industry standard at Netflix, Airbnb, DoorDash, LinkedIn, Uber, and Microsoft. It allows teams to detect the same effect sizes with less traffic, or equivalently, detect smaller effects with the same traffic. For Ibotta, where experiment populations can be limited by offer eligibility, CUPED directly addresses the power problem.
+CUPED is now industry standard at Netflix, Airbnb, DoorDash, LinkedIn, Uber, and Microsoft. It allows teams to detect the same effect sizes with less traffic, or equivalently, detect smaller effects with the same traffic. For your platform, where experiment populations can be limited by offer eligibility, CUPED directly addresses the power problem.
 
 ## Key Contributions
 - Derived the CUPED adjusted estimator: Y_adj = Y - θ × (X - E[X]), where θ = Cov(Y,X)/Var(X)
@@ -23,7 +23,7 @@ CUPED is now industry standard at Netflix, Airbnb, DoorDash, LinkedIn, Uber, and
 - Generalized to any covariate, including ML-derived features (the foundation for CUPAC)
 
 ## Takeaways for Practice
-1. **Use pre-period redemption rate as CUPED covariate for Ibotta offer experiments.** Prior 2–4 week redemption rate on the same offer category is typically correlated ρ ≥ 0.6 with the experiment outcome — yielding 36%+ variance reduction.
+1. **Use pre-period redemption rate as CUPED covariate for offer experiments.** Prior 2–4 week redemption rate on the same offer category is typically correlated ρ ≥ 0.6 with the experiment outcome — yielding 36%+ variance reduction.
 2. **Compute θ on the control group only**, then apply to both treatment and control. Computing on pooled data introduces a subtle bias.
 3. **Pre-period window must not overlap the experiment window.** If your experiment starts Monday, use data from the 4 weeks before Monday.
 4. **Check ρ before committing to CUPED.** If ρ < 0.3, the variance reduction is <10% — may not be worth the added complexity.

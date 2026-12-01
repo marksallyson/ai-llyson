@@ -22,7 +22,7 @@ This post has probably prevented more false positives in A/B testing than any ac
 
 ## Takeaways for Practice
 1. **Share this post with any PM or stakeholder who asks about early results.** It's 500 words, no equations, and immediately convincing.
-2. **"Don't stop a test early because it looks significant"** is the single most actionable takeaway. The Monday launch rule at Ibotta operationalizes this.
+2. **"Don't stop a test early because it looks significant"** is the single most actionable takeaway. A fixed-duration launch rule (set the end date before launch) operationalizes this.
 3. **Set sample size before starting.** The post makes clear that the sample size calculation is inseparable from the stopping rule — they must be decided together.
 4. **If you must monitor, use sequential methods** (mSPRT, Johari et al.) — Miller doesn't cover these but they're the correct solution.
 
