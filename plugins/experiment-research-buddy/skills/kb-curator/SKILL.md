@@ -15,12 +15,13 @@ metadata:
 
 ## Purpose
 
-Manage and surface knowledge from the experiment-lab knowledge base. This skill handles four operations:
+Manage and surface knowledge from the experiment-lab knowledge base. This skill handles five operations:
 
 1. **Lookup** — find what's already in the KB on a topic, company, or individual
 2. **Add** — create a new KB entry from a paper, article, blog post, or URL the user provides
 3. **Reading list** — generate a focused reading list on a topic, scoped to what's most relevant to the user's current work
 4. **Summarize** — when the user pastes or links content, extract it into a formatted KB entry
+5. **Methods** — keep the method lifecycle files in `methods/` current
 
 The KB lives at `${CLAUDE_PLUGIN_ROOT}/knowledge-base/`. Always resolve paths through
 `${CLAUDE_PLUGIN_ROOT}` — it is set by the plugin loader and is correct on any machine.
@@ -33,6 +34,7 @@ Structure:
 - `individuals/` — one file per person
 - `papers/` — one file per academic paper
 - `articles/` — one file per practitioner article, with a credibility assessment
+- `methods/` — one file per method or practice, with a lifecycle status (frontier, foundation, contested, archived). See **Operation: Methods** below.
 
 ---
 
@@ -53,6 +55,32 @@ Rules for each takeaway:
 4. If a takeaway applies only to one business model (two-sided marketplace, subscription, ads, ecommerce), name the model at the start of the takeaway.
 5. Do not name the user's employer, internal tools, internal processes, or colleagues. The knowledge base is shared and the repo is public.
 6. Give 3-5 takeaways. Prefer one specific action over three vague ones.
+
+---
+
+## Operation: Methods
+
+`methods/` tracks methods across their life: research → industry adoption → standard practice → (sometimes) archived. Use `methods/_METHOD_TEMPLATE.md` for structure.
+
+**Statuses**
+- `frontier` — research exists; adoption is partial. Keep the Adoption Ladder current.
+- `foundation` — standard practice at most mature programs. Teach it; list common mistakes.
+- `contested` — experts actively disagree. Present the strongest case on each side, with sources.
+- `archived` — no longer recommended **for a stated use**. Always fill "Archived for," "Still OK for," and "Replaced by."
+
+**Evidence grades** (required on every adoption claim, always with a link)
+- **A** — a company published production results with numbers
+- **B** — a major experimentation platform documents it as a shipped feature
+- **C** — a company says it uses the method, with no results
+- **D** — academic only
+
+Rules:
+1. No link, no claim. Write "No public evidence" instead.
+2. Do not infer production use from an author's employer. A co-authored paper is grade D unless the paper reports production results (then A).
+3. Vendor posts about their own features are grade B for "the feature exists," not evidence that it works.
+4. When a new paper or article is added that is about a tracked method, also update that method's file: add it to the Research Trail or Field Reports, set `last_reviewed`, and re-check the status.
+5. Change a status only with evidence. Add a dated line to the Status Changelog that names the evidence.
+6. When a user asks "should we use X" or "is anyone using X", read the method file first and answer from its graded evidence.
 
 ---
 
