@@ -40,6 +40,32 @@ democratization, funnel, guardrail-metrics, metric-design, non-technical-access,
 
 ---
 
+## Recent: 2026-03-24 — Scaling Experimentation Quality at Booking.com
+
+**Source:** Booking.com ML & DS Blog (booking.ai), March 24, 2026 · Edgar Cano, Daisy Duursma, Nils Skotara, Melanie Mueller  
+**URL:** https://booking.ai/scaling-experimentation-quality-at-booking-com-726152ee4ef0
+
+**Context:** Booking.com found that 80% of experiments on their internal platform lacked a power calculation — experiments were being launched under-powered and teams didn't know it. This post describes the systematic response: a three-pillar Experimentation Quality metric and tooling built into the platform to enforce it.
+
+**Core contribution — Three-pillar Quality metric:**  
+Quality is decomposed into (1) **Design** (pre-launch: does the experiment have a clear hypothesis, power calculation, and guardrails?), (2) **Execution** (during: is the experiment running as designed — SRM checks, early alerts?), and (3) **Decision** (post: was a decision made and recorded within a reasonable time?). Each pillar generates a sub-score that rolls up to an overall quality indicator visible in the experiment dashboard.
+
+**The Power Menu:**  
+To address the power calculation gap, the team built a "Power Menu" — an interactive tool that presents different experiment runtimes alongside the effect sizes they can detect at those runtimes. Rather than asking teams to understand power calculations in the abstract, the menu frames the tradeoff as a business decision: "If you want results in 7 days, you can only detect effects larger than X%." After a short data-collection burn-in period, power is calculated automatically using real observed variance.
+
+**Why it matters:**  
+Under-powered experiments don't just waste time — they produce false negatives that kill good ideas and false positives that ship bad ones. The 80% figure is a warning: most experimentation programs, even at Booking's scale, have a systematic gap between "running experiments" and "running experiments that can actually answer the question." The practical response — building quality scoring into the platform so it's visible by default, not opt-in — is the key design principle.
+
+**Takeaways for Practice:**  
+1. **Audit what fraction of recent experiments had a pre-registered power calculation.** If the number is below 50%, the team is likely running systematically underpowered tests. Even a rough Google Sheet with MDES, baseline rate, and expected traffic is better than nothing.  
+2. **Reframe power to your stakeholders as a runtime decision, not a statistics concept.** "We can detect a 3% lift in 14 days or a 1.5% lift in 28 days — which matters more?" is a business question. Booking's Power Menu operationalizes exactly this framing.  
+3. **Build a lightweight experiment quality checklist** (hypothesis written, guardrail metric named, minimum detectable effect set) that must be completed before an experiment can be launched — even if it's just a form field, not automated tooling.  
+4. **(Requires platform investment)** Add automated power calculations post-burn-in and surface quality scores on the experiment dashboard so teams see quality status without being asked.
+
+**Tags added:** organizational-maturity, power-analysis, data-quality, guardrail-metrics, metric-design
+
+---
+
 ## Recent: 2026-07 — A Recap of the 2026 Experimentation Conference at Booking.com
 
 **Source:** Booking.com ML & DS Blog (Medium), July 2026 · by Mel JI Mueller  
