@@ -252,6 +252,26 @@ The post covers techniques including: restricting the experiment to users with h
 
 ---
 
+## Recent: 2026-12-08 — Peeking Across Experiments: The Rerun Problem
+
+**Source:** Statsig Blog, December 8, 2026 · https://www.statsig.com/blog/rerun-problem  
+**Author:** Sunita Verma (Statsig + Amplitude)
+
+**What it covers:** Reruns of non-significant A/B tests are extremely common and almost always done for the wrong reason — and they silently inflate false positive rates. The post simulates giving every non-significant result up to two reruns and shipping on the first win: the false positive rate rises from 2.5% to 7.3%, a 3× increase. At 80% power, the winner's curse already causes winners to overstate the true effect by ~13% and replicate only 80% of the time. The post clearly distinguishes **valid** rerun reasons (confirmed bug, SRM failure, broken logging, faulty variant implementation) from **invalid** ones (p-value near 0.05, wanting another shot at significance). Recommendations: let run 2 decide independently without pooling run 1 data; re-randomize users between runs; never cite "run 1 almost got there, run 2 confirmed it" as evidence.
+
+**Why it matters:** Most teams think of peeking as looking at results early. The rerun problem is peeking spread across sequential experiments: each rerun is an implicit additional look at the data that inflates the probability of a spurious win. The 2.5% → 7.3% jump is non-trivial — a team running 50 experiments per year that reruns every near-miss could be shipping 2–3 false positives per year that it believes are real. The pattern is especially dangerous because reruns *feel* like rigor ("we replicated it"), when the decision to rerun was itself triggered by the first result.
+
+**Takeaways for Practice:**
+1. **Audit your team's rerun history** — look at what triggered each rerun in the past year. If "p was close" or "stakeholder asked for confirmation" appear frequently, you have a systematic false positive inflation problem.
+2. **Stop reruns triggered by near-significance** — if the only reason to rerun is p=0.06 or p=0.08, treat the result as a non-significant decision and move on. Rerunning is not replication; it's additional sampling under implicit optional stopping.
+3. **Pre-specify the rerun decision rule before run 1 ends** — if a rerun is legitimately needed (bug fix, SRM), document the reason *before* seeing run 1 results. Declare that run 2 will decide independently, without pooling. Never report "combined across runs" unless that was planned before either run.
+4. **Apply winner's curse correction to effect size estimates** — at 80% power, expect the effect in a significant result to be ~13% overstated. Use this when projecting business impact from experiment wins.
+5. **Re-randomize between runs** — carrying over run 1 users into run 2 without re-randomization introduces correlation that makes independent evaluation impossible and compounds the bias.
+
+**Tags added:** false-positive, peeking, winner's-curse, type-i-error, replication
+
+---
+
 ## Recent: 2026-11-19 — Designing Statbot, the Experimentation Agent
 
 **Source:** Statsig Perspectives, November 19, 2026 · https://www.statsig.com/perspectives/designing-statbot-experimentation-agent  

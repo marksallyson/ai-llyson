@@ -1,6 +1,6 @@
 # Experiment Lab Knowledge Base — Master Index
 
-Last updated: 2026-12-01 (new Methods section: 14 method lifecycle files — 8 frontier, 2 foundation, 4 archived)
+Last updated: 2026-12-14 (weekly update: Statsig rerun-problem post Dec 8)
 
 ---
 
